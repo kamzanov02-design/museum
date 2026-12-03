@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ит бұлшық еті — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      line-height: 1.45;
+      max-width: 560px;
+    }
+
+    .credit-badge strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      ul.clean-list.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ref-list a {
+      color: var(--navy);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">ИТ БҰЛШЫҚ ЕТІ</h1>
+    <div class="latin-sub">Canis lupus familiaris</div>
+    <div class="credit-badge" id="credit-badge">
+      <strong>Дайындаған:</strong> В-2401 топ<br />
+      <strong>Жетекшісі:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Ит (<em>Canis lupus familiaris</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымы</div><div class="passport-value">Неміс овчаркасы</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">5 жас • Ұрғашы</div></div>
+          <div class="passport-item"><div class="passport-label">Шыққан жері</div><div class="passport-value">Германия</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Орта есеппен 9–13 жыл</div></div>
+          <div class="passport-item"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Үй күзету, полиция және шекара қызметі, іздестіру-құтқару жұмыстары, серік жануар</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Германиядан шыққан, қазіргі уақытта Еуропа, Азия, Америка және басқа да елдерде таралған. Қазақстанда кеңінен өсіріледі.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Үй жағдайында, жеке аулаларда, питомниктерде және арнайы қызметтік орталықтарда ұсталады.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Тұқымының сипаттамасы</h2>
+        <p>Неміс овчаркасы – Германияда XIX ғасырдың соңында қалыптасқан қызметтік ит тұқымы. Бұл тұқым өзінің ақылдылығымен, батылдығымен, төзімділігімен және иесіне адалдығымен ерекшеленеді. Дене бітімі ірі, бұлшықеттері жақсы дамыған, аяқтары мықты. Құлақтары тік, тұмсығы ұзынша, жүні қалың болады. Түсі көбінесе қара-қоңыр, қара немесе сұр реңкті келеді. Орташа салмағы 22–40 кг аралығында.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық еттерінің ерекшеліктері</h2>
+        <p>Неміс овчаркасының бұлшық еттері жақсы дамыған, денесі күшті және шымыр келеді. Бұлшық еттері жүру, жүгіру, секіру және дене тепе-теңдігін сақтау қызметтерін атқарады. Әсіресе аяқ, арқа, мойын және кеуде бұлшық еттері жақсы жетілген.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық еттерінің негізгі бөліктері</h2>
+        <ul class="clean-list two-col">
+          <li>Бас бұлшық еттері</li>
+          <li>Мойын бұлшық еттері</li>
+          <li>Арқа бұлшық еттері</li>
+          <li>Кеуде бұлшық еттері</li>
+          <li>Құрсақ бұлшық еттері</li>
+          <li>Иық бұлшық еттері</li>
+          <li>Алдыңғы аяқ бұлшық еттері</li>
+          <li>Артқы аяқ бұлшық еттері</li>
+          <li>Сан бұлшық еттері</li>
+          <li>Құйрық бұлшық еттері</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Макет туралы мәлімет</h2>
+        <p>Неміс овчаркасының бұлшық еттерінің макеті жануар денесіндегі бұлшық еттердің орналасуын және құрылысын көрсетуге арналған. Макет арқылы бас, мойын, арқа, кеуде, құрсақ және аяқ бұлшық еттерінің орналасуын көруге болады. Бұлшық еттердің әрқайсысы жануардың қозғалуына, денесін ұстауына және физикалық белсенділігіне қатысады. Макет ветеринария саласында жануарлар анатомиясын тәжірибе жүзінде зерттеуге көмектеседі.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. German Shepherd Dog Club of America. <em>About the German Shepherd Dog.</em> Неміс овчаркасының шығу тарихы, дене құрылысы және тұқымдық ерекшеліктері туралы. <a href="https://gsdca.org/about-the-breed/" target="_blank" rel="noopener">gsdca.org/about-the-breed</a></li>
+          <li>2. German Shepherd Dog Council of Australia. <em>Anatomy of the Dog.</em> Иттің анатомиялық құрылысы, бұлшық еттері және дене бөліктері туралы. <a href="https://www.gsdcouncilaustralia.org/breed-matters/anatomy-of-the-dog/" target="_blank" rel="noopener">gsdcouncilaustralia.org</a></li>
+          <li>3. Heinze, W., Otto, J., Kindermann, H., Bietz, V. <em>Structure Analysis of Extremity Muscles of the German Shepherd Dog.</em> Неміс овчаркасының аяқ бұлшық еттерінің құрылысы туралы ғылыми мақала. <a href="https://pubmed.ncbi.nlm.nih.gov/5077786/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/5077786</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Собака (<em>Canis lupus familiaris</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Порода</div><div class="passport-value">Немецкая овчарка</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">5 лет • Самка</div></div>
+          <div class="passport-item"><div class="passport-label">Происхождение</div><div class="passport-value">Германия</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В среднем 9–13 лет</div></div>
+          <div class="passport-item"><div class="passport-label">Хозяйственное назначение</div><div class="passport-value">Охрана дома, полицейская и пограничная служба, поисково-спасательные работы, собака-компаньон</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Происходит из Германии, в настоящее время распространена в Европе, Азии, Америке и других странах. Широко разводится в Казахстане.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Условия содержания</div><div class="passport-value">Содержится в домашних условиях, частных дворах, питомниках и специальных служебных центрах.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание породы</h2>
+        <p>Немецкая овчарка — служебная порода собак, сформировавшаяся в Германии в конце XIX века. Порода отличается высоким интеллектом, смелостью, выносливостью и преданностью хозяину. Обладает крупным телосложением, хорошо развитой мускулатурой и крепкими конечностями. Уши стоячие, морда удлинённая, шерсть густая. Окрас преимущественно чепрачный (чёрно-подпалый), чёрный или зонарно-серый. Средняя масса тела составляет 22–40 кг.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности мышечной системы</h2>
+        <p>Мускулатура немецкой овчарки отлично развита, обеспечивая сильное и подтянутое телосложение. Мышцы выполняют функции ходьбы, бега, прыжков и поддержания равновесия тела. Особенно хорошо развиты мышцы конечностей, спины, шеи и груди.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные группы мышц</h2>
+        <ul class="clean-list two-col">
+          <li>Мышцы головы</li>
+          <li>Мышцы шеи</li>
+          <li>Мышцы спины</li>
+          <li>Мышцы груди</li>
+          <li>Мышцы живота (брюшной стенки)</li>
+          <li>Мышцы плечевого пояса</li>
+          <li>Мышцы передних конечностей</li>
+          <li>Мышцы задних конечностей</li>
+          <li>Мышцы бедра</li>
+          <li>Мышцы хвоста</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Информация об анатомическом макете</h2>
+        <p>Макет мышечной системы немецкой овчарки предназначен для наглядной демонстрации расположения и строения мышц в теле животного. На макете можно изучить топографию мышц головы, шеи, спины, груди, живота и конечностей. Каждая группа мышц играет важную роль в движении, поддержании осанки и физической активности животного. Макет помогает студентам ветеринарного профиля изучать анатомию животных на практике.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. German Shepherd Dog Club of America. <em>About the German Shepherd Dog.</em> История происхождения, телосложение и особенности породы. <a href="https://gsdca.org/about-the-breed/" target="_blank" rel="noopener">gsdca.org/about-the-breed</a></li>
+          <li>2. German Shepherd Dog Council of Australia. <em>Anatomy of the Dog.</em> Анатомическое строение, мышцы и части тела собаки. <a href="https://www.gsdcouncilaustralia.org/breed-matters/anatomy-of-the-dog/" target="_blank" rel="noopener">gsdcouncilaustralia.org</a></li>
+          <li>3. Heinze, W., Otto, J., Kindermann, H., Bietz, V. <em>Structure Analysis of Extremity Muscles of the German Shepherd Dog.</em> Научная статья о строении мышц конечностей немецкой овчарки. <a href="https://pubmed.ncbi.nlm.nih.gov/5077786/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/5077786</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">Dog (<em>Canis lupus familiaris</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Breed</div><div class="passport-value">German Shepherd</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">5 years • Female</div></div>
+          <div class="passport-item"><div class="passport-label">Origin</div><div class="passport-value">Germany</div></div>
+          <div class="passport-item"><div class="passport-label">Life Expectancy</div><div class="passport-value">On average, 9–13 years</div></div>
+          <div class="passport-item"><div class="passport-label">Purpose</div><div class="passport-value">Home guarding, police and border services, search and rescue operations, and companionship</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Originally from Germany, the breed is now widespread in Europe, Asia, America, and other countries. It is also widely bred in Kazakhstan.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Kept in homes, private yards, kennels, and specialized service centers.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Breed Characteristics</h2>
+        <p>The German Shepherd is a working dog breed developed in Germany in the late 19th century. This breed is known for its intelligence, courage, endurance, and loyalty to its owner. It has a large body, well-developed muscles, and strong legs. Its ears are erect, its muzzle is elongated, and its coat is thick. Its color is usually black and tan, black, or gray. Its average body weight ranges from 22 to 40 kg.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Muscular System Characteristics</h2>
+        <p>The German Shepherd has well-developed muscles and a strong, athletic body. Its muscles are responsible for walking, running, jumping, and maintaining body balance. The muscles of the legs, back, neck, and chest are particularly well developed.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Muscle Groups</h2>
+        <ul class="clean-list two-col">
+          <li>Head muscles</li>
+          <li>Neck muscles</li>
+          <li>Back muscles</li>
+          <li>Chest muscles</li>
+          <li>Abdominal muscles</li>
+          <li>Shoulder muscles</li>
+          <li>Forelimb muscles</li>
+          <li>Hindlimb muscles</li>
+          <li>Thigh muscles</li>
+          <li>Tail muscles</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Information About the Anatomical Model</h2>
+        <p>The German Shepherd muscle model is designed to demonstrate the location and structure of the muscles in the animal’s body. Through this model, the arrangement of the head, neck, back, chest, abdominal, and limb muscles can be observed. Each muscle group plays an important role in the animal’s movement, posture, and physical activity. This model helps veterinary students study animal anatomy through practical observation.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. German Shepherd Dog Club of America. <em>About the German Shepherd Dog.</em> Information on the origin, body structure, and breed characteristics of the German Shepherd. <a href="https://gsdca.org/about-the-breed/" target="_blank" rel="noopener">gsdca.org/about-the-breed</a></li>
+          <li>2. German Shepherd Dog Council of Australia. <em>Anatomy of the Dog.</em> Information on canine anatomy, muscles, and body parts. <a href="https://www.gsdcouncilaustralia.org/breed-matters/anatomy-of-the-dog/" target="_blank" rel="noopener">gsdcouncilaustralia.org</a></li>
+          <li>3. Heinze, W., Otto, J., Kindermann, H., Bietz, V. <em>Structure Analysis of Extremity Muscles of the German Shepherd Dog.</em> A scientific article on the structure of the German Shepherd’s limb muscles. <a href="https://pubmed.ncbi.nlm.nih.gov/5077786/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/5077786</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'ИТ БҰЛШЫҚ ЕТІ',
+      ru: 'МЫШЦЫ СОБАКИ',
+      en: 'DOG MUSCLE TISSUE'
+    };
+    const credits = {
+      kk: '<strong>Дайындаған:</strong> В-2401 топ<br /><strong>Жетекшісі:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна',
+      ru: '<strong>Подготовила:</strong> группа В-2401<br /><strong>Руководитель:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна',
+      en: '<strong>Prepared by:</strong> Group V-2401<br /><strong>Supervisor:</strong> Meiramgul Sailaubayevna Zhakiyanova, PhD'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.getElementById('credit-badge').innerHTML = credits[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
