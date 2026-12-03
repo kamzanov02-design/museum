@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қоян (Ор қоян) — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">ҚОЯН</h1>
+    <div class="latin-sub">Lepus europaeus</div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Ор қоян (<em>Lepus europaeus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымдасы</div><div class="passport-value">Қояндар (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">3 жас • Еркек</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Табиғатта орта есеппен 3–5 жыл</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Шыққан жері</div><div class="passport-value">Еуропа мен Батыс Азия. Қазақстанның табиғи фаунасына да жатады.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Қазақстанның солтүстік, батыс және орталық аймақтары, соның ішінде Солтүстік Қазақстан мен Батыс Қазақстан өңірлері.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Далалық, орманды-дала аймақтары, ашық жазықтар, егістік алқаптар және бұталы жерлер.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Жабайы жануар. Кейбір аймақтарда аңшылық нысаны болып саналады.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Түрінің сипаттамасы</h2>
+        <p>Ор қоян — Қазақстанда кездесетін жабайы қоян түрлерінің бірі. Дене тұрқы шамамен 55–70 см, салмағы 3–5 кг болады. Денесі ірі, артқы аяқтары ұзын әрі күшті, құлақтары ұзын, ұштары қара түсті. Жүнінің түсі сарғыш-қоңыр немесе сұрғылт-қоңыр, бауыр жағы ақшыл болады. Қыста жүні сәл ағарып, сұрғылт реңкке өзгереді.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Ерекшеліктері</h2>
+        <ul class="clean-list">
+          <li>Ашық далалық аймақтарға бейімделген.</li>
+          <li>Артқы аяқтары ұзын және жақсы дамыған.</li>
+          <li>Жылдам жүгіреді және алысқа секіре алады.</li>
+          <li>Шөптермен, өсімдіктермен және бұтақтармен қоректенеді.</li>
+          <li>Көбінесе түнде және ымырт кезінде белсенді болады.</li>
+          <li>Жылына бірнеше рет көжектейді.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық ет жүйесінің негізгі бөлімдері</h2>
+        <ul class="clean-list">
+          <li>Жамбас бұлшық еттері (<em>Musculi coxae</em>)</li>
+          <li>Сан бұлшық еттері (<em>Musculi femoris</em>)</li>
+          <li>Балтыр бұлшық еттері (<em>Musculi cruris</em>)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық ет жүйесінің ерекшеліктері</h2>
+        <p>Ор қоянның артқы аяқ бұлшық еттері жақсы дамыған. Олар жануардың жылдам жүгіруіне және ұзақ қашықтыққа секіруіне мүмкіндік береді. Сан мен балтыр бұлшық еттері қозғалыс кезінде негізгі күшті қамтамасыз етеді. Арқа бұлшық еттері омыртқа жотасын тұрақтандырып, дене қалпын сақтауға көмектеседі.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Қызықты дерек</h2>
+        <p>Ор қоян ін қазып өмір сүрмейді. Ол күндіз шөптің немесе бұталардың арасында жерге жатып жасырынатын шағын орын жасайды. Қауіп төнген кезде ұзын әрі күшті артқы аяқтарының көмегімен өте жылдам қашады.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. Bock A. <em>Lepus europaeus (Lagomorpha: Leporidae).</em> Mammalian Species, 2020. Ғылыми мақала.</li>
+          <li>2. Animal Diversity Web. <em>Lepus europaeus: European Hare.</em> University of Michigan. Электрондық дереккөз.</li>
+          <li>3. <em>Parasitic Fauna of Lepus europaeus and Lepus timidus in Kazakhstan: Parasitological Profile and Molecular Identification.</em> Biology, 2025. Ғылыми мақала.</li>
+          <li>4. König H. E., Liebich H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Заяц-русак (<em>Lepus europaeus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Семейство</div><div class="passport-value">Зайцевые (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">3 года • Самец</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В природе в среднем 3–5 лет</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Происхождение</div><div class="passport-value">Европа и Западная Азия. Также относится к естественной фауне Казахстана.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Северные, западные и центральные регионы Казахстана, включая Северо-Казахстанскую и Западно-Казахстанскую области.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Среда обитания</div><div class="passport-value">Степные и лесостепные зоны, открытые равнины, сельскохозяйственные поля и кустарниковые заросли.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Хозяйственное значение</div><div class="passport-value">Дикое животное. В некоторых регионах является объектом охоты.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание вида</h2>
+        <p>Заяц-русак — один из видов диких зайцев, встречающихся в Казахстане. Длина тела составляет около 55–70 см, масса — 3–5 кг. Отличается крупным телосложением, длинными и сильными задними конечностями, а также длинными ушами с чёрными кончиками. Окрас шерсти желтовато-бурый или серовато-бурый, брюхо светлое. Зимой мех слегка светлеет, приобретая сероватый оттенок.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности</h2>
+        <ul class="clean-list">
+          <li>Приспособлен к жизни на открытых степных пространствах.</li>
+          <li>Длинные и хорошо развитые задние конечности.</li>
+          <li>Способен быстро бегать и совершать длинные прыжки.</li>
+          <li>Питается травами, растениями и ветками.</li>
+          <li>Наиболее активен в ночное и сумеречное время.</li>
+          <li>Приносит потомство несколько раз в год.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные отделы мышечной системы</h2>
+        <ul class="clean-list">
+          <li>Мышцы таза (<em>Musculi coxae</em>)</li>
+          <li>Мышцы бедра (<em>Musculi femoris</em>)</li>
+          <li>Мышцы голени (<em>Musculi cruris</em>)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности мышечной системы</h2>
+        <p>У зайца-русака хорошо развиты мышцы задних конечностей, что позволяет ему быстро бегать и прыгать на большие расстояния. Основную движущую силу при передвижении обеспечивают мышцы бедра и голени. Мышцы спины стабилизируют позвоночный столб и помогают сохранять положение тела.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Интересный факт</h2>
+        <p>Заяц-русак не роет нор. Днём он отдыхает в неглубоком углублении на земле — лёжке, скрытой в траве или среди кустарников. При приближении опасности животное стремительно спасается бегством благодаря своим длинным и мощным задним лапам.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. Bock A. <em>Lepus europaeus (Lagomorpha: Leporidae).</em> Mammalian Species, 2020. Научная статья.</li>
+          <li>2. Animal Diversity Web. <em>Lepus europaeus: European Hare.</em> University of Michigan. Электронный источник.</li>
+          <li>3. <em>Parasitic Fauna of Lepus europaeus and Lepus timidus in Kazakhstan: Parasitological Profile and Molecular Identification.</em> Biology, 2025. Научная статья.</li>
+          <li>4. König H. E., Liebich H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">European hare (<em>Lepus europaeus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Family</div><div class="passport-value">Hares and rabbits (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">3 years • Male</div></div>
+          <div class="passport-item"><div class="passport-label">Lifespan</div><div class="passport-value">Approximately 3–5 years in the wild</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Place of Origin</div><div class="passport-value">Europe and Western Asia. It is also part of the natural fauna of Kazakhstan.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Northern, western and central regions of Kazakhstan, including North Kazakhstan and West Kazakhstan regions.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Steppes, forest-steppe areas, open plains, agricultural fields and shrublands.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Economic Importance</div><div class="passport-value">A wild animal. In some regions, it is considered a game animal.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Species Description</h2>
+        <p>The European hare is one of the wild hare species found in Kazakhstan. Its body length is approximately 55–70 cm, and its weight ranges from 3 to 5 kg. It has a large body, long and powerful hind legs, and long ears with black tips. Its fur is yellowish-brown or greyish-brown, while its belly is whitish. In winter, its fur may become slightly lighter and develop a greyish shade.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Characteristics</h2>
+        <ul class="clean-list">
+          <li>Adapted to open steppe environments.</li>
+          <li>Long and well-developed hind legs.</li>
+          <li>Can run quickly and jump long distances.</li>
+          <li>Feeds on grasses, plants and branches.</li>
+          <li>Most active at night and during twilight.</li>
+          <li>Reproduces several times a year.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Muscle Groups</h2>
+        <ul class="clean-list">
+          <li>Pelvic muscles – <em>Musculi coxae</em></li>
+          <li>Thigh muscles – <em>Musculi femoris</em></li>
+          <li>Lower leg muscles – <em>Musculi cruris</em></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Features of the Muscular System</h2>
+        <p>The European hare has well-developed hind leg muscles. They allow the animal to run quickly and jump over long distances. The thigh and lower leg muscles provide the main force during movement. The back muscles help stabilize the vertebral column and maintain body posture.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Interesting Fact</h2>
+        <p>The European hare does not live in burrows. During the day, it rests in a small depression in the ground, hidden among grass or bushes. When danger approaches, it escapes very quickly using its long and powerful hind legs.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. Bock, A. <em>Lepus europaeus (Lagomorpha: Leporidae).</em> Mammalian Species, 2020. Scientific article.</li>
+          <li>2. Animal Diversity Web. <em>Lepus europaeus: European Hare.</em> University of Michigan. Online source.</li>
+          <li>3. <em>Parasitic Fauna of Lepus europaeus and Lepus timidus in Kazakhstan: Parasitological Profile and Molecular Identification.</em> Biology, 2025. Scientific article.</li>
+          <li>4. König, H. E., & Liebich, H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'ҚОЯН',
+      ru: 'ЗАЯЦ-РУСАК',
+      en: 'HARE'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
