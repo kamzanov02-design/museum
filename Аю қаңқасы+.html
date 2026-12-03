@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аюдың қаңқасы | Скелет медведя | Skeleton of a Bear — Shakarim University</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Classic Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2A5B',
+              dark: '#071D40',
+              light: '#153E7E',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC58E',
+              dark: '#9E7B3B',
+            },
+            pagebg: '#F4F6F9',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth fade transition when switching languages */
+    .fade-target {
+      transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    .is-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body class="bg-pagebg text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-navy selection:text-white">
+
+  <!-- Classic Academic Navy Header -->
+  <header class="bg-navy text-white border-b-2 border-gold shadow-md">
+    <div class="max-w-[760px] mx-auto px-4 pt-7 pb-6 sm:pt-9 sm:pb-7 text-center">
+      <!-- University Label -->
+      <p id="uni-label" class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-gold">
+        ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ
+      </p>
+
+      <!-- Thin Decorative Gold Line -->
+      <div class="flex items-center justify-center gap-2.5 my-3">
+        <span class="h-px w-10 bg-gold/60"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="h-px w-10 bg-gold/60"></span>
+      </div>
+
+      <!-- Main Exhibit Title -->
+      <h1 id="exhibit-title" class="font-serif text-2xl sm:text-4xl font-bold tracking-wide text-white leading-tight">
+        АЮДЫҢ ҚАҢҚАСЫ
+      </h1>
+
+      <!-- Scientific Subtitle -->
+      <p id="exhibit-subtitle" class="font-serif italic text-sm sm:text-base text-gold-light mt-1.5">
+        Ursus arctos
+      </p>
+
+      <!-- Segmented Language Switcher -->
+      <div class="mt-6 flex justify-center">
+        <div class="inline-flex items-center bg-white/10 p-1 rounded-xl border border-white/15 backdrop-blur-sm" role="group" aria-label="Language switcher">
+          <button
+            id="btn-kk"
+            type="button"
+            onclick="switchLanguage('kk')"
+            class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm"
+            aria-pressed="true"
+          >
+            ҚАЗ
+          </button>
+          <button
+            id="btn-ru"
+            type="button"
+            onclick="switchLanguage('ru')"
+            class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            РУС
+          </button>
+          <button
+            id="btn-en"
+            type="button"
+            onclick="switchLanguage('en')"
+            class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            ENG
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="content-area" class="fade-target flex-1 max-w-[760px] w-full mx-auto px-4 py-6 sm:py-8 space-y-5 sm:space-y-6">
+
+    <!-- Section 1: Passport / Key Information -->
+    <section class="bg-white border border-[#E2E8F0] rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-passport-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Негізгі мәліметтер
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Breed Characteristics -->
+    <section class="bg-white border border-[#E2E8F0] rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-breed-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Тұқымының сипаттамасы
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <p id="breed-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed">
+        <!-- Populated by JS -->
+      </p>
+    </section>
+
+    <!-- Section 3: Distinctive Features -->
+    <section class="bg-white border border-[#E2E8F0] rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-features-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Ерекшеліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ul id="features-list" class="space-y-2.5">
+        <!-- Populated by JS -->
+      </ul>
+    </section>
+
+    <!-- Section 4: Main Parts of the Skeleton -->
+    <section class="bg-white border border-[#E2E8F0] rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-skeleton-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Қаңқасының негізгі бөліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="skeleton-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 5: Interesting Fact (4px Solid Gold Left Border) -->
+    <section class="bg-white border border-[#E2E8F0] border-l-4 border-l-gold rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-lg bg-navy text-gold-light flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 id="sec-fact-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+            Қызықты дерек
+          </h2>
+          <p id="fact-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed mt-2">
+            <!-- Populated by JS -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: References -->
+    <section class="bg-white border border-[#E2E8F0] rounded-[12px] shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-ref-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Пайдаланылған әдебиеттер
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ol id="references-list" class="space-y-3">
+        <!-- Populated by JS -->
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Academic Footer -->
+  <footer class="bg-navy text-white/85 border-t-2 border-gold mt-6">
+    <div class="max-w-[760px] mx-auto px-4 py-5 text-center">
+      <p id="footer-text" class="text-xs sm:text-sm font-medium tracking-wide">
+        Шәкәрім университеті • Семей
+      </p>
+    </div>
+  </footer>
+
+  <!-- Trilingual Data & Switching Logic -->
+  <script>
+    const exhibitData = {
+      kk: {
+        langCode: 'kk',
+        uniLabel: 'ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ',
+        title: 'АЮДЫҢ ҚАҢҚАСЫ',
+        subtitle: 'Ursus arctos',
+        passportTitle: 'Негізгі мәліметтер',
+        passport: [
+          { label: 'Түрі', value: 'Аю (Ursus)', wide: false },
+          { label: 'Түрі мен тұқымдық тобы', value: 'Қоңыр аю (Ursus arctos)', wide: false },
+          { label: 'Жасы', value: '8 жас', wide: false },
+          { label: 'Жынысы', value: 'Ұрғашы', wide: false },
+          { label: 'Өмір сүру ұзақтығы', value: 'Табиғатта орта есеппен 20–30 жыл.', wide: false },
+          { label: 'Тіршілік бағыты', value: 'Жабайы, бәрін жейтін сүтқоректі жануар.', wide: false },
+          {
+            label: 'Шыққан және тарихи таралу аймағы',
+            value: 'Еуразия мен Солтүстік Америка. Қоңыр аю ежелден осы құрлықтардың орманды және таулы аймақтарында таралған.',
+            wide: true,
+          },
+          {
+            label: 'Қазақстандағы таралу аймағы',
+            value: 'Алтай, Тянь-Шань, Жетісу Алатауы және басқа таулы өңірлер.',
+            wide: true,
+          },
+          {
+            label: 'Мекендейтін жері',
+            value: 'Қылқанжапырақты ормандар, тау бөктерлері, бұталы алқаптар және биік таулы аймақтар.',
+            wide: true,
+          },
+        ],
+        breedTitle: 'Тұқымының сипаттамасы',
+        breedText:
+          'Қоңыр аю – аю тұқымдасына жататын ірі жабайы сүтқоректі. Ол Еуразия мен Солтүстік Американың орманды және таулы аймақтарында кездеседі. Қазақстанда негізінен Алтай тауларында және басқа да таулы ормандарда мекендейді. Денесі ірі, аяқтары күшті, жүні қалың әрі қоңыр түсті болады. Басы үлкен, жақ сүйектері мықты, табандары жалпақ және ұзын тырнақтарымен ерекшеленеді. Қорегіне өсімдіктер, жидектер, тамырлар, жәндіктер, балықтар және ұсақ жануарлар жатады.',
+        featuresTitle: 'Ерекшеліктері',
+        features: [
+          'Иіс сезу қабілеті өте жақсы дамыған.',
+          'Қалың жүні суықтан қорғайды.',
+          'Аяқтары күшті, жақсы жүгіреді.',
+          'Жүзу қабілеті жақсы дамыған.',
+          'Қыс мезгілінде қысқы тынығу кезеңіне өтеді.',
+          'Өсімдік және жануар тектес қорекпен қоректенеді.',
+        ],
+        skeletonTitle: 'Қаңқасының негізгі бөліктері',
+        skeletonParts: [
+          'Бас сүйек',
+          'Мойын омыртқалары',
+          'Кеуде омыртқалары мен қабырғалар',
+          'Бел омыртқалары',
+          'Сегізкөз және құйрық омыртқалары',
+          'Жауырын сүйектері',
+          'Жамбас сүйектері',
+          'Алдыңғы аяқ сүйектері',
+          'Артқы аяқ сүйектері',
+        ],
+        factTitle: 'Қызықты дерек',
+        factText:
+          'Аюдың иіс сезу қабілеті өте жақсы дамыған. Оның табандары жалпақ, ал аяқтарында ұзын әрі өткір тырнақтары болады. Аю қыс мезгілінде інге кіріп, қысқы ұйқыға кетеді. Қаңқасының берік болуы оның ауыр денесін көтеріп, әртүрлі ортада қозғалуына мүмкіндік береді.',
+        refTitle: 'Пайдаланылған әдебиеттер',
+        references: [
+          {
+            title: 'International Association for Bear Research and Management. Ursus arctos (Brown Bear).',
+            desc: 'Қоңыр аюдың морфологиясы, дене құрылысы және тіршілік ерекшеліктері.',
+            url: 'https://www.bearbiology.org/the-eight-bear-species/ursus-arctos-brown-bear/',
+          },
+          {
+            title: 'Wildlife of Kazakhstan. The Himalayan Brown Bear.',
+            desc: 'Қазақстандағы қоңыр аюдың таралу аймағы мен мекен ету ортасы.',
+            url: 'https://wild-life.kz/en/tjan-shanskij-buryj-medved/',
+          },
+          {
+            title: 'Hayssen, V. Mammalian Species 439: Ursus arctos.',
+            desc: 'Қоңыр аюдың анатомиялық және қаңқа құрылысы туралы ғылыми мақала.',
+            url: 'https://www.science.smith.edu/departments/Biology/VHAYSSEN/msi/pdf/i0076-3519-439-01-0001.pdf',
+          },
+        ],
+        footerText: 'Шәкәрім университеті • Семей',
+      },
+
+      ru: {
+        langCode: 'ru',
+        uniLabel: 'УНИВЕРСИТЕТ ШАКАРИМА • СЕМЕЙ',
+        title: 'СКЕЛЕТ МЕДВЕДЯ',
+        subtitle: 'Ursus arctos',
+        passportTitle: 'Основные сведения',
+        passport: [
+          { label: 'Род', value: 'Медведь (Ursus)', wide: false },
+          { label: 'Вид и породная группа', value: 'Бурый медведь (Ursus arctos)', wide: false },
+          { label: 'Возраст', value: '8 лет', wide: false },
+          { label: 'Пол', value: 'Самка', wide: false },
+          { label: 'Продолжительность жизни', value: 'В природе в среднем 20–30 лет.', wide: false },
+          { label: 'Образ жизни', value: 'Дикое всеядное млекопитающее.', wide: false },
+          {
+            label: 'Происхождение и исторический ареал',
+            value: 'Евразия и Северная Америка. Бурый медведь издревле обитает в лесных и горных районах этих континентов.',
+            wide: true,
+          },
+          {
+            label: 'Распространение в Казахстане',
+            value: 'Алтай, Тянь-Шань, Жетысуский Алатау и другие горные регионы.',
+            wide: true,
+          },
+          {
+            label: 'Среда обитания',
+            value: 'Хвойные леса, предгорья, кустарниковые заросли и высокогорные районы.',
+            wide: true,
+          },
+        ],
+        breedTitle: 'Характеристика вида',
+        breedText:
+          'Бурый медведь — крупное дикое млекопитающее семейства медвежьих. Встречается в лесных и горных районах Евразии и Северной Америки. В Казахстане обитает преимущественно в горах Алтая и других горных лесах. Обладает крупным телом, сильными конечностями и густой шерстью бурого цвета. Отличается большой головой, мощными челюстями, широкими стопами и длинными когтями. В рацион входят растения, ягоды, корни, насекомые, рыба и мелкие животные.',
+        featuresTitle: 'Особенности',
+        features: [
+          'Очень хорошо развито обоняние.',
+          'Густая шерсть надёжно защищает от холода.',
+          'Сильные конечности, высокая скорость бега.',
+          'Хорошо развита способность к плаванию.',
+          'В зимний период впадает в зимнюю спячку (период покоя).',
+          'Питается пищей как растительного, так и животного происхождения.',
+        ],
+        skeletonTitle: 'Основные отделы скелета',
+        skeletonParts: [
+          'Череп',
+          'Шейные позвонки',
+          'Грудные позвонки и рёбра',
+          'Поясничные позвонки',
+          'Крестцовые и хвостовые позвонки',
+          'Лопаточные кости',
+          'Тазовые кости',
+          'Кости передних конечностей',
+          'Кости задних конечностей',
+        ],
+        factTitle: 'Интересный факт',
+        factText:
+          'У медведя превосходно развито обоняние. Его стопы широкие, а на лапах расположены длинные и острые когти. Зимой медведь уходит в берлогу и впадает в спячку. Прочный скелет позволяет выдерживать значительную массу тела и свободно передвигаться в различных условиях среды.',
+        refTitle: 'Использованная литература',
+        references: [
+          {
+            title: 'International Association for Bear Research and Management. Ursus arctos (Brown Bear).',
+            desc: 'Морфология, строение тела и особенности образа жизни бурого медведя.',
+            url: 'https://www.bearbiology.org/the-eight-bear-species/ursus-arctos-brown-bear/',
+          },
+          {
+            title: 'Wildlife of Kazakhstan. The Himalayan Brown Bear.',
+            desc: 'Ареал и среда обитания бурого медведя в Казахстане.',
+            url: 'https://wild-life.kz/en/tjan-shanskij-buryj-medved/',
+          },
+          {
+            title: 'Hayssen, V. Mammalian Species 439: Ursus arctos.',
+            desc: 'Научная статья об анатомии и строении скелета бурого медведя.',
+            url: 'https://www.science.smith.edu/departments/Biology/VHAYSSEN/msi/pdf/i0076-3519-439-01-0001.pdf',
+          },
+        ],
+        footerText: 'Университет Шакарима • Семей',
+      },
+
+      en: {
+        langCode: 'en',
+        uniLabel: 'SHAKARIM UNIVERSITY • SEMEY',
+        title: 'SKELETON OF A BEAR',
+        subtitle: 'Ursus arctos',
+        passportTitle: 'Key Information',
+        passport: [
+          { label: 'Species', value: 'Bear (Ursus)', wide: false },
+          { label: 'Species and breed group', value: 'Brown bear (Ursus arctos)', wide: false },
+          { label: 'Age', value: '8 years', wide: false },
+          { label: 'Sex', value: 'Female', wide: false },
+          { label: 'Life expectancy', value: 'On average, 20–30 years in the wild.', wide: false },
+          { label: 'Lifestyle', value: 'A wild, omnivorous mammal.', wide: false },
+          {
+            label: 'Origin and historical distribution',
+            value: 'Eurasia and North America. Brown bears have historically inhabited forested and mountainous regions of these continents.',
+            wide: true,
+          },
+          {
+            label: 'Distribution in Kazakhstan',
+            value: 'The Altai Mountains, Tien Shan, Dzungarian Alatau, and other mountainous regions.',
+            wide: true,
+          },
+          {
+            label: 'Habitat',
+            value: 'Coniferous forests, mountain foothills, shrublands, and high-altitude areas.',
+            wide: true,
+          },
+        ],
+        breedTitle: 'Breed Characteristics',
+        breedText:
+          'The brown bear is a large wild mammal belonging to the bear family. It is found in forested and mountainous regions of Eurasia and North America. In Kazakhstan, it mainly inhabits the Altai Mountains and other mountainous forest areas. It has a large body, strong limbs, and thick brown fur. It is characterized by a large head, powerful jaws, broad paws, and long claws. Its diet includes plants, berries, roots, insects, fish, and small animals.',
+        featuresTitle: 'Distinctive Features',
+        features: [
+          'Excellent sense of smell.',
+          'Thick fur protects it from cold weather.',
+          'Strong limbs and good running ability.',
+          'Well-developed swimming ability.',
+          'Enters a winter dormancy period during the cold season.',
+          'Feeds on both plant and animal matter.',
+        ],
+        skeletonTitle: 'Main Parts of the Skeleton',
+        skeletonParts: [
+          'Skull',
+          'Cervical vertebrae',
+          'Thoracic vertebrae and ribs',
+          'Lumbar vertebrae',
+          'Sacral and caudal vertebrae',
+          'Scapular bones',
+          'Pelvic bones',
+          'Forelimb bones',
+          'Hindlimb bones',
+        ],
+        factTitle: 'Interesting Facts',
+        factText:
+          'The bear has a highly developed sense of smell. Its paws are broad, and its feet have long, sharp claws. During winter, the bear enters its den and goes into winter sleep. Its strong skeleton supports its heavy body and enables it to move in various environments.',
+        refTitle: 'References',
+        references: [
+          {
+            title: 'International Association for Bear Research and Management. Ursus arctos (Brown Bear).',
+            desc: 'Information on the morphology, body structure, and lifestyle of the brown bear.',
+            url: 'https://www.bearbiology.org/the-eight-bear-species/ursus-arctos-brown-bear/',
+          },
+          {
+            title: 'Wildlife of Kazakhstan. The Himalayan Brown Bear.',
+            desc: 'Information on the distribution and habitat of brown bears in Kazakhstan.',
+            url: 'https://wild-life.kz/en/tjan-shanskij-buryj-medved/',
+          },
+          {
+            title: 'Hayssen, V. Mammalian Species 439: Ursus arctos.',
+            desc: 'Scientific article on the anatomy and skeletal structure of the brown bear.',
+            url: 'https://www.science.smith.edu/departments/Biology/VHAYSSEN/msi/pdf/i0076-3519-439-01-0001.pdf',
+          },
+        ],
+        footerText: 'Shakarim University • Semey',
+      },
+    };
+
+    let currentLang = 'kk';
+
+    function renderExhibit(lang) {
+      const d = exhibitData[lang];
+      document.documentElement.lang = d.langCode;
+
+      // Header & Footer
+      document.getElementById('uni-label').textContent = d.uniLabel;
+      document.getElementById('exhibit-title').textContent = d.title;
+      document.getElementById('exhibit-subtitle').textContent = d.subtitle;
+      document.getElementById('footer-text').textContent = d.footerText;
+
+      // Section Headings
+      document.getElementById('sec-passport-title').textContent = d.passportTitle;
+      document.getElementById('sec-breed-title').textContent = d.breedTitle;
+      document.getElementById('sec-features-title').textContent = d.featuresTitle;
+      document.getElementById('sec-skeleton-title').textContent = d.skeletonTitle;
+      document.getElementById('sec-fact-title').textContent = d.factTitle;
+      document.getElementById('sec-ref-title').textContent = d.refTitle;
+
+      // 1. Passport Grid
+      document.getElementById('passport-grid').innerHTML = d.passport
+        .map(
+          (item) => `
+          <div class="${item.wide ? 'sm:col-span-2' : ''} bg-pagebg/70 border border-[#E2E8F0] rounded-lg p-3.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
+            <p class="text-sm sm:text-[15px] font-semibold text-navy mt-1 leading-snug">${item.value}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      // 2. Breed Text
+      document.getElementById('breed-text').textContent = d.breedText;
+
+      // 3. Features List
+      document.getElementById('features-list').innerHTML = d.features
+        .map(
+          (feat) => `
+          <li class="flex items-start gap-3 text-slate-700 text-[15px] sm:text-base leading-relaxed">
+            <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0"></span>
+            <span>${feat}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      // 4. Skeleton Parts Grid
+      document.getElementById('skeleton-grid').innerHTML = d.skeletonParts
+        .map(
+          (part, idx) => `
+          <div class="flex items-center gap-3 bg-pagebg/70 border border-[#E2E8F0] rounded-lg px-3.5 py-2.5">
+            <span class="w-6 h-6 rounded-md bg-navy text-gold-light text-xs font-bold flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="text-sm sm:text-[15px] font-medium text-slate-800">${part}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      // 5. Interesting Fact
+      document.getElementById('fact-text').textContent = d.factText;
+
+      // 6. References
+      document.getElementById('references-list').innerHTML = d.references
+        .map(
+          (ref, idx) => `
+          <li class="bg-pagebg/60 border border-[#E2E8F0] rounded-lg p-3.5 text-sm leading-relaxed">
+            <div class="flex items-start gap-2.5">
+              <span class="font-serif font-bold text-navy shrink-0">${idx + 1}.</span>
+              <div class="min-w-0">
+                <p class="font-semibold text-navy">${ref.title}</p>
+                <p class="text-slate-600 mt-0.5">${ref.desc}</p>
+                <a
+                  href="${ref.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 mt-1.5 text-xs font-semibold text-navy hover:text-gold-dark underline decoration-gold/80 underline-offset-4 break-all transition-colors"
+                >
+                  <span>${ref.url}</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    function updateButtons(lang) {
+      const langs = ['kk', 'ru', 'en'];
+      const activeClasses = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm';
+      const inactiveClasses = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white';
+
+      langs.forEach((code) => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (!btn) return;
+        const active = code === lang;
+        btn.className = active ? activeClasses : inactiveClasses;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function switchLanguage(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+      updateButtons(lang);
+
+      const content = document.getElementById('content-area');
+      content.classList.add('is-fading');
+
+      setTimeout(() => {
+        renderExhibit(lang);
+        content.classList.remove('is-fading');
+      }, 170);
+    }
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExhibit(currentLang);
+      updateButtons(currentLang);
+    });
+  </script>
+</body>
+</html>
