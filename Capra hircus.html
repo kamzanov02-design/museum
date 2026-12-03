@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ешкі қаңқасы | Скелет козы | Goat Skeleton — Shakarim University</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Merriweather (Classic Academic Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2A5B',
+              dark: '#071D40',
+              light: '#153E7E',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC58E',
+              dark: '#9E7B3B',
+            },
+            pagebg: '#F4F6F9',
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth fade transition when switching languages */
+    .fade-target {
+      transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    .is-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body class="bg-pagebg text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-navy selection:text-white">
+
+  <!-- Classic Academic Navy Header -->
+  <header class="bg-navy text-white border-b-2 border-gold shadow-md">
+    <div class="max-w-[760px] mx-auto px-4 pt-7 pb-6 sm:pt-9 sm:pb-7 text-center">
+      <!-- Institutional Label -->
+      <p id="uni-label" class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-gold">
+        ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ
+      </p>
+
+      <!-- Decorative Gold Divider -->
+      <div class="flex items-center justify-center gap-2.5 my-3">
+        <span class="h-px w-10 bg-gold/60"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="h-px w-10 bg-gold/60"></span>
+      </div>
+
+      <!-- Main Exhibit Title -->
+      <h1 id="exhibit-title" class="font-serif text-2xl sm:text-4xl font-bold tracking-wide text-white leading-tight">
+        ЕШКІ ҚАҢҚАСЫ
+      </h1>
+
+      <!-- Latin Species Subtitle -->
+      <p id="exhibit-subtitle" class="font-serif italic text-sm sm:text-base text-gold-light mt-1.5">
+        Capra hircus
+      </p>
+
+      <!-- Pill-Style Language Switcher -->
+      <div class="mt-6 flex justify-center">
+        <div class="inline-flex items-center bg-navy-dark/80 p-1 rounded-full border border-white/20 shadow-inner" role="group" aria-label="Language switcher">
+          <button
+            id="btn-kk"
+            type="button"
+            onclick="switchLanguage('kk')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm"
+            aria-pressed="true"
+          >
+            ҚАЗ
+          </button>
+          <button
+            id="btn-ru"
+            type="button"
+            onclick="switchLanguage('ru')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            РУС
+          </button>
+          <button
+            id="btn-en"
+            type="button"
+            onclick="switchLanguage('en')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            ENG
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="content-area" class="fade-target flex-1 max-w-[760px] w-full mx-auto px-4 py-6 sm:py-8 space-y-5 sm:space-y-6">
+
+    <!-- Section 1: Exhibit Passport -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-passport-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Экспонат паспорты
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Breed Description -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-desc-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Тұқымының сипаттамасы
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <p id="desc-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </p>
+    </section>
+
+    <!-- Section 3: Characteristics -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-char-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Ерекшеліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ul id="char-list" class="space-y-2.5">
+        <!-- Populated dynamically by JS -->
+      </ul>
+    </section>
+
+    <!-- Section 4: Main Parts of the Skeleton -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-skeleton-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Қаңқасының негізгі бөліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="skeleton-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 5: Anatomical Features -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-anatomy-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Анатомиялық ерекшеліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <p id="anatomy-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </p>
+    </section>
+
+    <!-- Section 6: Interesting Fact (Highlighted with Gold Left Border) -->
+    <section class="bg-white border border-slate-200/90 border-l-4 border-l-gold rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-lg bg-navy text-gold-light flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 id="sec-fact-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+            Қызықты дерек
+          </h2>
+          <p id="fact-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed mt-2">
+            <!-- Populated dynamically by JS -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: References -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-ref-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Пайдаланылған әдебиеттер
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ol id="references-list" class="space-y-2.5">
+        <!-- Populated dynamically by JS -->
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Minimal Academic Footer -->
+  <footer class="bg-navy text-white/85 border-t-2 border-gold mt-6">
+    <div class="max-w-[760px] mx-auto px-4 py-5 text-center">
+      <p id="footer-text" class="text-xs sm:text-sm font-medium tracking-wide">
+        Шәкәрім университеті • Ветеринариялық медицина музейі
+      </p>
+    </div>
+  </footer>
+
+  <!-- Trilingual Content & Switching Logic -->
+  <script>
+    const exhibitData = {
+      kk: {
+        langCode: 'kk',
+        uniLabel: 'ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ',
+        title: 'ЕШКІ ҚАҢҚАСЫ',
+        subtitle: 'Capra hircus',
+        passportTitle: 'Экспонат паспорты',
+        passport: [
+          { label: 'Түрі', value: 'Ешкі (Capra hircus)', wide: false },
+          { label: 'Тұқымы', value: 'Заанен ешкісі (Saanen goat)', wide: false },
+          { label: 'Жасы', value: '4 жас', wide: false },
+          { label: 'Жынысы', value: 'Ұрғашы (ешкі)', wide: false },
+          { label: 'Өмір сүру ұзақтығы', value: 'Орта есеппен 10–15 жыл.', wide: false },
+          { label: 'Шаруашылық бағыты', value: 'Сүтті бағыт.', wide: false },
+          {
+            label: 'Шыққан жері',
+            value: 'Швейцария, Заанен аңғары.',
+            wide: true,
+          },
+          {
+            label: 'Таралу аймағы',
+            value: 'Еуропа, Азия және басқа елдер. Қазақстанда да өсіріледі.',
+            wide: true,
+          },
+          {
+            label: 'Мекендейтін жері',
+            value: 'Таулы, далалық және жайылымдық аймақтар.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Тұқымының сипаттамасы',
+        descText:
+          'Заанен ешкісі – Швейцарияда шығарылған сүтті бағыттағы үй ешкісінің тұқымы. Дене бітімі ірі, түсі көбінесе ақ, жүні қысқа. Кеудесі кең, арқасы түзу, аяқтары мықты. Сүт өнімділігі жоғары және сүтті көп мөлшерде береді.',
+        charTitle: 'Ерекшеліктері',
+        characteristics: [
+          'Сүт өнімділігі жоғары.',
+          'Дене бітімі ірі.',
+          'Жүні ақ және қысқа.',
+          'Аяқ сүйектері мықты.',
+          'Таулы және жайылымдық жерлерге бейімделген.',
+          'Азықты жақсы пайдаланады.',
+        ],
+        skeletonTitle: 'Қаңқасының негізгі бөліктері',
+        skeletonParts: [
+          'Бас сүйек',
+          'Омыртқа жотасы',
+          'Қабырғалар',
+          'Төс сүйегі',
+          'Жауырын сүйектері',
+          'Жамбас сүйектері',
+          'Алдыңғы аяқ сүйектері',
+          'Артқы аяқ сүйектері',
+        ],
+        anatomyTitle: 'Анатомиялық ерекшеліктері',
+        anatomyText:
+          'Ешкі жұп тұяқтылар отрядына жатады. Үшінші және төртінші саусақтары жақсы дамыған, екі негізгі тұяғы болады. Екінші және бесінші саусақтары қалдық түрінде сақталған. Аяқтарының құрылысы таулы және тасты жерлерде қозғалуына бейімделген.',
+        factTitle: 'Қызықты дерек',
+        factText:
+          'Заанен ешкісі әлемдегі ең танымал сүтті ешкі тұқымдарының бірі болып саналады. Ақ түсті жүні мен жоғары сүт өнімділігі арқылы ерекшеленеді. Сонымен қатар, күн сәулесіне сезімтал болғандықтан, ыстық әрі күн ашық аймақтарда көлеңкелі орын қажет етеді.',
+        refTitle: 'Пайдаланылған әдебиеттер',
+        references: [
+          'British Goat Society. Saanen — Breed Description and Characteristics. Электрондық дереккөз.',
+          'Special Animal Ethnology: Saanen Goat Breed. Veterinary Medicine Course, 2024–2025. Оқу материалы.',
+          'König H. E., Liebich H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+        ],
+        footerText: 'Шәкәрім университеті • Ветеринариялық медицина музейі',
+      },
+
+      ru: {
+        langCode: 'ru',
+        uniLabel: 'УНИВЕРСИТЕТ ШАКАРИМА • СЕМЕЙ',
+        title: 'СКЕЛЕТ КОЗЫ',
+        subtitle: 'Capra hircus',
+        passportTitle: 'Паспорт экспоната',
+        passport: [
+          { label: 'Вид', value: 'Коза (Capra hircus)', wide: false },
+          { label: 'Порода', value: 'Зааненская коза (Saanen goat)', wide: false },
+          { label: 'Возраст', value: '4 года', wide: false },
+          { label: 'Пол', value: 'Самка (коза)', wide: false },
+          { label: 'Продолжительность жизни', value: 'В среднем 10–15 лет.', wide: false },
+          { label: 'Хозяйственное направление', value: 'Молочное направление.', wide: false },
+          {
+            label: 'Место происхождения',
+            value: 'Швейцария, долина Заанен.',
+            wide: true,
+          },
+          {
+            label: 'Ареал распространения',
+            value: 'Европа, Азия и другие страны. Также разводится в Казахстане.',
+            wide: true,
+          },
+          {
+            label: 'Среда обитания',
+            value: 'Горные, степные и пастбищные районы.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Описание породы',
+        descText:
+          'Зааненская коза — порода домашних коз молочного направления, выведенная в Швейцарии. Отличается крупным телосложением, преимущественно белым окрасом и короткой шерстью. Имеет широкую грудь, прямую спину и крепкие ноги. Обладает высокой молочной продуктивностью и даёт большие объёмы молока.',
+        charTitle: 'Особенности',
+        characteristics: [
+          'Высокая молочная продуктивность.',
+          'Крупное телосложение.',
+          'Белая и короткая шерсть.',
+          'Крепкие кости конечностей.',
+          'Приспособлена к горным и пастбищным условиям.',
+          'Эффективно усваивает корма.',
+        ],
+        skeletonTitle: 'Основные части скелета',
+        skeletonParts: [
+          'Череп',
+          'Позвоночный столб',
+          'Рёбра',
+          'Грудина',
+          'Лопатки',
+          'Тазовые кости',
+          'Кости передних конечностей',
+          'Кости задних конечностей',
+        ],
+        anatomyTitle: 'Анатомические особенности',
+        anatomyText:
+          'Коза относится к отряду парнокопытных (Artiodactyla). Третий и четвёртый пальцы хорошо развиты и образуют два основных копыта. Второй и пятый пальцы сохранены в рудиментарном виде. Строение конечностей приспособлено для передвижения по горной и каменистой местности.',
+        factTitle: 'Интересный факт',
+        factText:
+          'Зааненская коза считается одной из самых популярных пород молочных коз в мире. Она выделяется белой шерстью и высокой молочной продуктивностью. Кроме того, из-за чувствительности к прямым солнечным лучам в жарких и солнечных регионах ей необходимы затенённые места.',
+        refTitle: 'Использованная литература',
+        references: [
+          'British Goat Society. Saanen — Breed Description and Characteristics. Электронный источник.',
+          'Special Animal Ethnology: Saanen Goat Breed. Veterinary Medicine Course, 2024–2025. Учебный материал.',
+          'König H. E., Liebich H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+        ],
+        footerText: 'Университет Шакарима • Музей ветеринарной медицины',
+      },
+
+      en: {
+        langCode: 'en',
+        uniLabel: 'SHAKARIM UNIVERSITY • SEMEY',
+        title: 'GOAT SKELETON',
+        subtitle: 'Capra hircus',
+        passportTitle: 'Exhibit Passport',
+        passport: [
+          { label: 'Animal type', value: 'Goat (Capra hircus)', wide: false },
+          { label: 'Breed', value: 'Saanen goat', wide: false },
+          { label: 'Age', value: '4 years', wide: false },
+          { label: 'Sex', value: 'Female (doe)', wide: false },
+          { label: 'Life expectancy', value: 'Approximately 10–15 years.', wide: false },
+          { label: 'Purpose of breeding', value: 'Dairy production.', wide: false },
+          {
+            label: 'Place of origin',
+            value: 'Switzerland, Saanen Valley.',
+            wide: true,
+          },
+          {
+            label: 'Distribution',
+            value: 'Europe, Asia, and other countries. It is also bred in Kazakhstan.',
+            wide: true,
+          },
+          {
+            label: 'Habitat',
+            value: 'Mountainous, steppe, and pasture areas.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Breed Description',
+        descText:
+          'The Saanen goat is a dairy breed developed in Switzerland. It has a large body, usually white coat, and short hair. It has a broad chest, straight back, and strong legs. The breed is known for its high milk production and ability to produce large quantities of milk.',
+        charTitle: 'Characteristics',
+        characteristics: [
+          'High milk productivity.',
+          'Large body structure.',
+          'White, short coat.',
+          'Strong leg bones.',
+          'Adapted to mountainous and pasture areas.',
+          'Efficient feed utilization.',
+        ],
+        skeletonTitle: 'Main Parts of the Skeleton',
+        skeletonParts: [
+          'Skull',
+          'Vertebral column',
+          'Ribs',
+          'Sternum',
+          'Scapulae',
+          'Pelvic bones',
+          'Forelimb bones',
+          'Hindlimb bones',
+        ],
+        anatomyTitle: 'Anatomical Features',
+        anatomyText:
+          'Goats belong to the order Artiodactyla (even-toed ungulates). The third and fourth digits are well developed and form two main hooves. The second and fifth digits are preserved as rudimentary structures. The structure of their limbs is adapted for movement in mountainous and rocky areas.',
+        factTitle: 'Interesting Fact',
+        factText:
+          'The Saanen goat is considered one of the most popular dairy goat breeds in the world. It is distinguished by its white coat and high milk production. In addition, because it is sensitive to direct sunlight, it requires shaded areas in hot and sunny climates.',
+        refTitle: 'References',
+        references: [
+          'British Goat Society. Saanen — Breed Description and Characteristics. Online source.',
+          'Special Animal Ethnology: Saanen Goat Breed. Veterinary Medicine Course, 2024–2025. Educational material.',
+          'König, H. E., & Liebich, H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+        ],
+        footerText: 'Shakarim University • Veterinary Medicine Museum',
+      },
+    };
+
+    let currentLang = 'kk';
+
+    function renderExhibit(lang) {
+      const d = exhibitData[lang];
+      document.documentElement.lang = d.langCode;
+
+      // Header & Footer
+      document.getElementById('uni-label').textContent = d.uniLabel;
+      document.getElementById('exhibit-title').textContent = d.title;
+      document.getElementById('exhibit-subtitle').textContent = d.subtitle;
+      document.getElementById('footer-text').textContent = d.footerText;
+
+      // Section Headings
+      document.getElementById('sec-passport-title').textContent = d.passportTitle;
+      document.getElementById('sec-desc-title').textContent = d.descTitle;
+      document.getElementById('sec-char-title').textContent = d.charTitle;
+      document.getElementById('sec-skeleton-title').textContent = d.skeletonTitle;
+      document.getElementById('sec-anatomy-title').textContent = d.anatomyTitle;
+      document.getElementById('sec-fact-title').textContent = d.factTitle;
+      document.getElementById('sec-ref-title').textContent = d.refTitle;
+
+      // 1. Passport Grid
+      document.getElementById('passport-grid').innerHTML = d.passport
+        .map(
+          (item) => `
+          <div class="${item.wide ? 'sm:col-span-2' : ''} bg-pagebg/70 border border-slate-200/80 rounded-lg p-3.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
+            <p class="text-sm sm:text-[15px] font-semibold text-navy mt-1 leading-snug">${item.value}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      // 2. Breed Description
+      document.getElementById('desc-text').textContent = d.descText;
+
+      // 3. Characteristics
+      document.getElementById('char-list').innerHTML = d.characteristics
+        .map(
+          (item) => `
+          <li class="flex items-start gap-3 text-slate-700 text-[15px] sm:text-base leading-relaxed">
+            <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0"></span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      // 4. Main Parts of the Skeleton
+      document.getElementById('skeleton-grid').innerHTML = d.skeletonParts
+        .map(
+          (part, idx) => `
+          <div class="flex items-center gap-3 bg-pagebg/70 border border-slate-200/80 rounded-lg px-3.5 py-2.5">
+            <span class="w-6 h-6 rounded-md bg-navy text-gold-light text-xs font-bold flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="text-sm sm:text-[15px] font-medium text-slate-800">${part}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      // 5. Anatomical Features
+      document.getElementById('anatomy-text').textContent = d.anatomyText;
+
+      // 6. Interesting Fact
+      document.getElementById('fact-text').textContent = d.factText;
+
+      // 7. References
+      document.getElementById('references-list').innerHTML = d.references
+        .map(
+          (ref, idx) => `
+          <li class="bg-pagebg/60 border border-slate-200/80 rounded-lg p-3.5 text-sm leading-relaxed flex items-start gap-2.5">
+            <span class="font-serif font-bold text-navy shrink-0">${idx + 1}.</span>
+            <span class="text-slate-700">${ref}</span>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    function updateButtons(lang) {
+      const langs = ['kk', 'ru', 'en'];
+      const activeClasses = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm';
+      const inactiveClasses = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white';
+
+      langs.forEach((code) => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (!btn) return;
+        const active = code === lang;
+        btn.className = active ? activeClasses : inactiveClasses;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function switchLanguage(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+      updateButtons(lang);
+
+      const content = document.getElementById('content-area');
+      content.classList.add('is-fading');
+
+      setTimeout(() => {
+        renderExhibit(lang);
+        content.classList.remove('is-fading');
+      }, 170);
+    }
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExhibit(currentLang);
+      updateButtons(currentLang);
+    });
+  </script>
+</body>
+</html>
