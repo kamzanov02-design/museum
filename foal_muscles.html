@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Құлынның бұлшық еттері — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      ul.clean-list.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ref-list a {
+      color: var(--navy);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">ҚҰЛЫННЫҢ БҰЛШЫҚ ЕТТЕРІ</h1>
+    <div class="latin-sub">Equus caballus</div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Жылқы (<em>Equus caballus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымы</div><div class="passport-value">Қазақтың жабы жылқысы</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">6 ай (құлын) • Еркек</div></div>
+          <div class="passport-item"><div class="passport-label">Шыққан жері</div><div class="passport-value">Қазақстан</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Орта есеппен 25–30 жыл</div></div>
+          <div class="passport-item"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Ет және сүт өндіру, жылқы шаруашылығы</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Қазақстанның батыс, орталық және оңтүстік өңірлері, соның ішінде Абай облысы.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Далалық, шөлейт және жайылымдық аймақтар.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Тұқымының сипаттамасы</h2>
+        <p>Қазақтың жабы жылқысы – Қазақстанның табиғи-климаттық жағдайына бейімделген жергілікті жылқы тұқымы. Бұл тұқым халықтық сұрыптау арқылы қалыптасқан.</p>
+        <p>Жабы жылқысы денесінің мығымдығымен, сүйегінің беріктігімен және төзімділігімен ерекшеленеді. Басы орташа, мойны қысқа әрі жуан, кеудесі кең, арқасы түзу келеді. Аяқтары мықты, тұяқтары қатты. Түсі торы, қара, жирен және сұр болуы мүмкін.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Ерекшеліктері</h2>
+        <ul class="clean-list">
+          <li>Қыстың суығы мен жаздың ыстығына төзімді.</li>
+          <li>Жайылымда жыл бойы бағуға бейім.</li>
+          <li>Ет өнімділігі жоғары.</li>
+          <li>Биелерінің сүті қымыз өндіруге пайдаланылады.</li>
+          <li>Дене бітімі мықты, бұлшық ет жүйесі жақсы дамыған.</li>
+          <li>Табиғи жайылым жағдайында жақсы тіршілік етеді.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық еттерінің негізгі бөліктері</h2>
+        <ul class="clean-list two-col">
+          <li>Бас бұлшық еттері</li>
+          <li>Мойын бұлшық еттері</li>
+          <li>Кеуде бұлшық еттері</li>
+          <li>Арқа бұлшық еттері</li>
+          <li>Құрсақ бұлшық еттері</li>
+          <li>Жауырын бұлшық еттері</li>
+          <li>Иық бұлшық еттері</li>
+          <li>Алдыңғы аяқ бұлшық еттері</li>
+          <li>Артқы аяқ бұлшық еттері</li>
+          <li>Сан бұлшық еттері</li>
+          <li>Құйрық бұлшық еттері</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Қызықты дерек</h2>
+        <p>Құлын туғаннан кейін көп ұзамай, шамамен 1–2 сағат ішінде аяғына тұрып, жүре бастайды. Оның бұлшық еттері өсу барысында дамып, нығаяды. Құлын алғашқы айларда негізінен енесінің сүтімен қоректенеді.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. Қазақстан Республикасы Ауыл шаруашылығы министрлігі. Қазақтың жабы жылқысының шығу тарихы, тұқымдық ерекшеліктері және шаруашылықтағы маңызы туралы мәліметтер. <a href="https://www.gov.kz/" target="_blank" rel="noopener">gov.kz</a></li>
+          <li>2. Encyclopaedia Britannica. <em>Horse (Equus caballus).</em> Жылқының дене құрылысы, анатомиясы және биологиялық ерекшеліктері туралы. <a href="https://www.britannica.com/animal/horse" target="_blank" rel="noopener">britannica.com/animal/horse</a></li>
+          <li>3. MSD Veterinary Manual. <em>Anatomy of the Horse.</em> Жылқының бұлшық ет жүйесі мен анатомиялық құрылысы туралы ветеринариялық мәліметтер. <a href="https://www.msdvetmanual.com/" target="_blank" rel="noopener">msdvetmanual.com</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Лошадь (<em>Equus caballus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Порода</div><div class="passport-value">Казахская лошадь типа жабы</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">6 месяцев (жеребёнок) • Самец</div></div>
+          <div class="passport-item"><div class="passport-label">Происхождение</div><div class="passport-value">Казахстан</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В среднем 25–30 лет</div></div>
+          <div class="passport-item"><div class="passport-label">Хозяйственное направление</div><div class="passport-value">Мясное и молочное производство, коневодство</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Западные, центральные и южные регионы Казахстана, включая Абайскую область.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Среда обитания</div><div class="passport-value">Степные, полупустынные и пастбищные зоны.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание породы</h2>
+        <p>Казахская лошадь типа жабы — местная порода, сформированная путём народной селекции и отлично приспособленная к природно-климатическим условиям Казахстана.</p>
+        <p>Отличается плотным телосложением, крепким костяком и высокой выносливостью. Голова среднего размера, шея короткая и массивная, грудь широкая, спина прямая, конечности сильные с прочными копытами. Масть бывает гнедой, вороной, рыжей и серой.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности</h2>
+        <ul class="clean-list">
+          <li>Устойчивость к зимним морозам и летней жаре.</li>
+          <li>Приспособленность к круглогодичному пастбищному содержанию.</li>
+          <li>Высокая мясная продуктивность.</li>
+          <li>Молоко кобыл используется для производства кумыса.</li>
+          <li>Крепкое телосложение и хорошо развитая мышечная система.</li>
+          <li>Отлично чувствует себя в условиях естественных пастбищ.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные группы мышц</h2>
+        <ul class="clean-list two-col">
+          <li>Мышцы головы</li>
+          <li>Мышцы шеи</li>
+          <li>Мышцы груди</li>
+          <li>Мышцы спины</li>
+          <li>Мышцы живота</li>
+          <li>Мышцы лопатки</li>
+          <li>Мышцы плеча</li>
+          <li>Мышцы передних конечностей</li>
+          <li>Мышцы задних конечностей</li>
+          <li>Мышцы бедра</li>
+          <li>Мышцы хвоста</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Интересный факт</h2>
+        <p>Жеребёнок встаёт на ноги и начинает ходить уже через 1–2 часа после рождения. В процессе роста его мышечная система активно развивается и крепнет. В первые месяцы жизни основным питанием жеребёнка служит молоко матери.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. Министерство сельского хозяйства Республики Казахстан. Сведения об истории происхождения, породных особенностях и хозяйственном значении казахской лошади типа жабы. <a href="https://www.gov.kz/" target="_blank" rel="noopener">gov.kz</a></li>
+          <li>2. Encyclopaedia Britannica. <em>Horse (Equus caballus).</em> Строение тела, анатомия и биологические особенности лошади. <a href="https://www.britannica.com/animal/horse" target="_blank" rel="noopener">britannica.com/animal/horse</a></li>
+          <li>3. MSD Veterinary Manual. <em>Anatomy of the Horse.</em> Ветеринарные сведения о мышечной системе и анатомическом строении лошади. <a href="https://www.msdvetmanual.com/" target="_blank" rel="noopener">msdvetmanual.com</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">Horse (<em>Equus caballus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Breed</div><div class="passport-value">Kazakh Jabe horse</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">6 months (foal) • Male</div></div>
+          <div class="passport-item"><div class="passport-label">Origin</div><div class="passport-value">Kazakhstan</div></div>
+          <div class="passport-item"><div class="passport-label">Life Expectancy</div><div class="passport-value">On average, 25–30 years</div></div>
+          <div class="passport-item"><div class="passport-label">Economic Purpose</div><div class="passport-value">Meat and milk production, and horse breeding</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Western, central, and southern regions of Kazakhstan, including the Abai Region.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Steppe, semi-desert, and pasture areas.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Breed Characteristics</h2>
+        <p>The Kazakh Jabe horse is a local horse breed adapted to the natural and climatic conditions of Kazakhstan. This breed was developed through traditional folk selection.</p>
+        <p>The Jabe horse is distinguished by its strong body, sturdy bones, and endurance. It has a medium-sized head, a short and thick neck, a broad chest, and a straight back. Its legs are strong, and its hooves are hard. Its coat color can be bay, black, chestnut, or gray.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Distinctive Features</h2>
+        <ul class="clean-list">
+          <li>Resistant to cold winters and hot summers.</li>
+          <li>Adapted to year-round pasture grazing.</li>
+          <li>High meat productivity.</li>
+          <li>Mare’s milk is used to produce kumis.</li>
+          <li>Strong body structure and well-developed muscular system.</li>
+          <li>Thrives under natural pasture conditions.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Muscle Groups</h2>
+        <ul class="clean-list two-col">
+          <li>Head muscles</li>
+          <li>Neck muscles</li>
+          <li>Chest muscles</li>
+          <li>Back muscles</li>
+          <li>Abdominal muscles</li>
+          <li>Scapular muscles</li>
+          <li>Shoulder muscles</li>
+          <li>Forelimb muscles</li>
+          <li>Hindlimb muscles</li>
+          <li>Thigh muscles</li>
+          <li>Tail muscles</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Interesting Facts</h2>
+        <p>A foal can stand up and begin walking approximately 1–2 hours after birth. Its muscles develop and become stronger as it grows. During the first months of life, a foal feeds mainly on its mother’s milk.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. Ministry of Agriculture of the Republic of Kazakhstan. Information on the origin, breed characteristics, and economic importance of the Kazakh Jabe horse. <a href="https://www.gov.kz/" target="_blank" rel="noopener">gov.kz</a></li>
+          <li>2. Encyclopaedia Britannica. <em>Horse (Equus caballus).</em> Information on the horse’s body structure, anatomy, and biological characteristics. <a href="https://www.britannica.com/animal/horse" target="_blank" rel="noopener">britannica.com/animal/horse</a></li>
+          <li>3. MSD Veterinary Manual. <em>Anatomy of the Horse.</em> Veterinary information on the muscular system and anatomical structure of the horse. <a href="https://www.msdvetmanual.com/" target="_blank" rel="noopener">msdvetmanual.com</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'ҚҰЛЫННЫҢ БҰЛШЫҚ ЕТТЕРІ',
+      ru: 'МЫШЦЫ ЖЕРЕБЁНКА',
+      en: 'MUSCLES OF A FOAL'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
