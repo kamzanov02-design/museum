@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сібір маралы — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      ul.clean-list.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">СІБІР МАРАЛЫ</h1>
+    <div class="latin-sub">Cervus elaphus sibiricus</div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Кермарал (<em>Cervus elaphus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Түр тармағы</div><div class="passport-value">Сібір маралы (<em>Cervus elaphus sibiricus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымдасы</div><div class="passport-value">Бұғылар (<em>Cervidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">5 жас • Еркек (бұғы)</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Табиғатта орта есеппен 15–20 жыл</div></div>
+          <div class="passport-item"><div class="passport-label">Шыққан жері</div><div class="passport-value">Орталық Азия мен Сібірдің таулы-орманды аймақтары</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Қазақстанның шығыс және оңтүстік-шығыс өңірлері, соның ішінде Алтай, Жетісу Алатауы және Тянь-Шань таулары.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Таулы ормандар, шыршалы және аршалы ормандар, бұталы алқаптар, субальпілік және альпілік шалғындар.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Жабайы жануар. Марал шаруашылығында еті мен мүйізінен алынатын панты үшін өсіріледі.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Түрінің сипаттамасы</h2>
+        <p>Марал — бұғылар тұқымдасына жататын ірі жабайы сүтқоректі жануар. Дене бітімі ірі, мойны жуан, аяқтары ұзын әрі мықты болады. Аталықтарының басында үлкен тармақты мүйіздері өседі, ал аналықтарында мүйіз болмайды. Жазда жүні қызғылт-қоңыр, қыста сұрғылт-қоңыр түске өзгереді. Құйрығы қысқа, құлақтары ұзындау. Аталықтарының дене салмағы 300–400 кг-ға дейін жетуі мүмкін.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Ерекшеліктері</h2>
+        <ul class="clean-list">
+          <li>Дене бітімі ірі және бұлшық еттері жақсы дамыған.</li>
+          <li>Аталықтарында тармақталған мүйіздері болады.</li>
+          <li>Жылдам жүгіреді және биікке секіре алады.</li>
+          <li>Таулы және орманды жерлерге жақсы бейімделген.</li>
+          <li>Шөптермен, жапырақтармен, бұталармен және ағаш өскіндерімен қоректенеді.</li>
+          <li>Маусымға байланысты таудың төменгі және биік аймақтарына көшіп жүреді.</li>
+          <li>Күйлеу кезеңінде аталықтары қатты дауыстап ақырады.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Қаңқасының негізгі бөліктері</h2>
+        <ul class="clean-list two-col">
+          <li>Бас сүйек</li>
+          <li>Омыртқа жотасы</li>
+          <li>Қабырғалар</li>
+          <li>Төс сүйегі</li>
+          <li>Жауырын сүйектері</li>
+          <li>Жамбас сүйектері</li>
+          <li>Алдыңғы аяқ сүйектері</li>
+          <li>Артқы аяқ сүйектері</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Анатомиялық ерекшеліктері</h2>
+        <p>Марал жұптұяқтылар отрядына жатады. Аяқтарында үшінші және төртінші саусақтары жақсы дамыған, екі негізгі тұяқ түзеді. Екінші және бесінші саусақтары қосымша тұяқшалар түрінде сақталған. Аталықтарының мүйіздері сүйек тінінен түзіліп, жыл сайын түсіп, қайта өседі. Жас өсіп келе жатқан мүйіздері қан тамырларына бай, барқыт тәрізді терімен қапталады. Аяқтарының ұзын әрі мықты болуы жылдам қозғалуына және таулы жерлерде жүруіне мүмкіндік береді.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Қызықты дерек</h2>
+        <p>Маралдың аталықтары жыл сайын мүйіздерін түсіріп, қайта өсіреді. Жас мүйіздері «панты» деп аталады. Олар өсу кезеңінде жұмсақ әрі қан тамырларына бай болады. Күйлеу кезінде аталықтары қатты ақырып, аналықтар үшін өзара бәсекеге түседі.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. Institute of Zoology of Kazakhstan. <em>Maral (Cervus canadensis sibiricus): Description, Distribution and Population in Kazakhstan.</em> Online source.</li>
+          <li>2. Wildlife of Kazakhstan. <em>Altai Wapiti (Cervus elaphus sibiricus).</em> Online source.</li>
+          <li>3. Food and Agriculture Organization (FAO). <em>Animal Genetic Resources of the USSR: Marals.</em> Online source.</li>
+          <li>4. Bektaev, R. T., et al. <em>Whole Genome Sequencing of Cervus elaphus sibiricus Using Oxford Nanopore Technology.</em> 2025. Scientific publication.</li>
+          <li>5. König, H. E., & Liebich, H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+          <li>6. Korzhikenova, N., Sambetbaev, A., Iglikov, O., & Parés-Casanova, P. M. <em>No Difference in Antler Asymmetries Between Two Captive Maral Deer Populations.</em> International Journal of Morphology, 2014. Scientific article.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Благородный олень (<em>Cervus elaphus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Подвид</div><div class="passport-value">Сибирский марал (<em>Cervus elaphus sibiricus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Семейство</div><div class="passport-value">Оленевые (<em>Cervidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">5 лет • Самец (олень)</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В природе в среднем 15–20 лет</div></div>
+          <div class="passport-item"><div class="passport-label">Происхождение</div><div class="passport-value">Горно-лесные районы Центральной Азии и Сибири</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Восточные и юго-восточные регионы Казахстана, включая Алтай, Жетысуский Алатау и горы Тянь-Шань.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Среда обитания</div><div class="passport-value">Горные леса, еловые и арчовые леса, кустарниковые заросли, субальпийские и альпийские луга.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Хозяйственное значение</div><div class="passport-value">Дикое животное. В мараловодстве разводится ради мяса и пантов (молодых неокостеневших рогов).</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание вида</h2>
+        <p>Марал — крупное дикое млекопитающее семейства оленевых. Отличается массивным телосложением, крепкой шеей и длинными сильными ногами. У самцов на голове растут крупные ветвистые рога, у самок рога отсутствуют. Летом окрас шерсти рыжевато-бурый, зимой становится серовато-бурым. Хвост короткий, уши довольно длинные. Масса тела самцов может достигать 300–400 кг.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности</h2>
+        <ul class="clean-list">
+          <li>Крупное телосложение и хорошо развитая мускулатура.</li>
+          <li>Самцы обладают крупными ветвистыми рогами.</li>
+          <li>Способен быстро бегать и высоко прыгать.</li>
+          <li>Отлично приспособлен к горным и лесным условиям.</li>
+          <li>Питается травами, листьями, кустарниками и молодыми побегами деревьев.</li>
+          <li>Совершает сезонные миграции между нижними и высокогорными поясами.</li>
+          <li>В период гона самцы издают громкий рёв.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные отделы скелета</h2>
+        <ul class="clean-list two-col">
+          <li>Череп</li>
+          <li>Позвоночный столб</li>
+          <li>Рёбра</li>
+          <li>Грудина</li>
+          <li>Лопатки</li>
+          <li>Тазовые кости</li>
+          <li>Кости передних конечностей</li>
+          <li>Кости задних конечностей</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Анатомические особенности</h2>
+        <p>Марал относится к отряду парнокопытных (<em>Artiodactyla</em>). На конечностях хорошо развиты третий и четвёртый пальцы, образующие два основных копыта, а второй и пятый сохраняются в виде боковых копытец. Рога самцов состоят из костной ткани, ежегодно сбрасываются и отрастают заново. В период роста молодые рога покрыты мягкой бархатистой кожей, богатой кровеносными сосудами. Длинные и прочные конечности позволяют животному быстро передвигаться по горной местности.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Интересный факт</h2>
+        <p>Самцы марала ежегодно сбрасывают рога и отращивают новые. Молодые растущие рога называются «пантами» — в период роста они мягкие и пронизаны густой сетью кровеносных сосудов. Во время гона самцы громко ревут и вступают в турнирные бои за самок.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. Institute of Zoology of Kazakhstan. <em>Maral (Cervus canadensis sibiricus): Description, Distribution and Population in Kazakhstan.</em> Онлайн-источник.</li>
+          <li>2. Wildlife of Kazakhstan. <em>Altai Wapiti (Cervus elaphus sibiricus).</em> Онлайн-источник.</li>
+          <li>3. Food and Agriculture Organization (FAO). <em>Animal Genetic Resources of the USSR: Marals.</em> Онлайн-источник.</li>
+          <li>4. Bektaev, R. T., et al. <em>Whole Genome Sequencing of Cervus elaphus sibiricus Using Oxford Nanopore Technology.</em> 2025. Научная публикация.</li>
+          <li>5. König, H. E., & Liebich, H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+          <li>6. Korzhikenova, N., Sambetbaev, A., Iglikov, O., & Parés-Casanova, P. M. <em>No Difference in Antler Asymmetries Between Two Captive Maral Deer Populations.</em> International Journal of Morphology, 2014. Научная статья.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">Red deer (<em>Cervus elaphus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Subspecies</div><div class="passport-value">Siberian maral (<em>Cervus elaphus sibiricus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Family</div><div class="passport-value">Deer (<em>Cervidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">5 years • Male (stag)</div></div>
+          <div class="passport-item"><div class="passport-label">Lifespan</div><div class="passport-value">Approximately 15–20 years in the wild</div></div>
+          <div class="passport-item"><div class="passport-label">Place of Origin</div><div class="passport-value">Mountainous and forested regions of Central Asia and Siberia</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Eastern and southeastern regions of Kazakhstan, including the Altai Mountains, Zhetysu Alatau and Tian Shan Mountains.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Mountain forests, spruce and juniper forests, shrublands, subalpine and alpine meadows.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Economic Importance</div><div class="passport-value">A wild animal. Marals are also raised on specialized farms for their meat and antlers, known as velvet antlers or panty.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Species Description</h2>
+        <p>The maral is a large wild mammal belonging to the deer family. It has a large body, a thick neck, and long, strong legs. Males grow large, branched antlers, while females do not have antlers. Its coat is reddish-brown in summer and becomes greyish-brown in winter. It has a short tail and relatively long ears. Male marals can weigh up to 300–400 kg.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Characteristics</h2>
+        <ul class="clean-list">
+          <li>Large body with well-developed muscles.</li>
+          <li>Males have large, branched antlers.</li>
+          <li>Can run quickly and jump high.</li>
+          <li>Well adapted to mountainous and forested environments.</li>
+          <li>Feeds on grasses, leaves, shrubs and young tree shoots.</li>
+          <li>Moves between lower and higher mountain areas depending on the season.</li>
+          <li>Males produce loud roaring sounds during the mating season.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Parts of the Skeleton</h2>
+        <ul class="clean-list two-col">
+          <li>Skull</li>
+          <li>Vertebral column</li>
+          <li>Ribs</li>
+          <li>Sternum</li>
+          <li>Scapulae</li>
+          <li>Pelvic bones</li>
+          <li>Forelimb bones</li>
+          <li>Hindlimb bones</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Anatomical Features</h2>
+        <p>The maral belongs to the order Artiodactyla (even-toed ungulates). Its third and fourth digits are well developed and form two main hooves. The second and fifth digits remain as accessory dewclaws. Male antlers are made of bone tissue and are shed and regrown every year. During growth, young antlers are covered with a soft, velvet-like skin rich in blood vessels. Its long and strong limbs allow it to move quickly and navigate mountainous terrain.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Interesting Fact</h2>
+        <p>Male marals shed their antlers every year and grow new ones. Young growing antlers are called velvet antlers or panty. During their growth, they are soft and rich in blood vessels. During the mating season, males produce loud roars and compete with one another for females.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. Institute of Zoology of Kazakhstan. <em>Maral (Cervus canadensis sibiricus): Description, Distribution and Population in Kazakhstan.</em> Online source.</li>
+          <li>2. Wildlife of Kazakhstan. <em>Altai Wapiti (Cervus elaphus sibiricus).</em> Online source.</li>
+          <li>3. Food and Agriculture Organization (FAO). <em>Animal Genetic Resources of the USSR: Marals.</em> Online source.</li>
+          <li>4. Bektaev, R. T., et al. <em>Whole Genome Sequencing of Cervus elaphus sibiricus Using Oxford Nanopore Technology.</em> 2025. Scientific publication.</li>
+          <li>5. König, H. E., & Liebich, H.-G. <em>Veterinary Anatomy of Domestic Mammals.</em> 7th ed. Thieme, 2020.</li>
+          <li>6. Korzhikenova, N., Sambetbaev, A., Iglikov, O., & Parés-Casanova, P. M. <em>No Difference in Antler Asymmetries Between Two Captive Maral Deer Populations.</em> International Journal of Morphology, 2014. Scientific article.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'СІБІР МАРАЛЫ',
+      ru: 'СИБИРСКИЙ МАРАЛ',
+      en: 'RED DEER (MARAL)'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
