@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қоян бұлшық еті — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      line-height: 1.45;
+      max-width: 560px;
+    }
+
+    .credit-badge strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">ҚОЯН БҰЛШЫҚ ЕТІ</h1>
+    <div class="latin-sub">Lepus tolai</div>
+    <div class="credit-badge" id="credit-badge">
+      <strong>Дайындаған:</strong> ТЖ-2401 топ<br />
+      <strong>Жетекшісі:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Құм қояны (<em>Lepus tolai</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымдасы</div><div class="passport-value">Қояндар (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">3 жас • Еркек</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Табиғатта орта есеппен 3–5 жыл</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Шыққан жері</div><div class="passport-value">Орталық Азия, оның ішінде Қазақстанның табиғи фаунасына жатады.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Қазақстанның батысынан шығысына дейінгі оңтүстік және шөлейт өңірлері, Зайсан ойпаты, Мойынқұм, Қызылқұм және Тянь-Шань аймақтары.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Шөл, шөлейт, құмды далалар, бұталы жерлер және тау бөктерлері.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Жабайы жануар. Кейбір аймақтарда аңшылық нысаны болып саналады.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Түрінің сипаттамасы</h2>
+        <p>Құм қояны — Қазақстанда кездесетін жабайы қоян түрлерінің бірі. Дене тұрқы шамамен 39–55 см, салмағы 1,5–2,8 кг болады. Денесі шағын, басы сүйірлеу, құлақтары ұзын, артқы аяқтары алдыңғы аяқтарына қарағанда ұзын әрі күшті. Арқасы мен бүйірі сұрғылт, бауыры ақ түсті, құйрығының үстіңгі жағы қара болады.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Ерекшеліктері</h2>
+        <ul class="clean-list">
+          <li>Шөл және шөлейт жағдайларына бейімделген.</li>
+          <li>Артқы аяқтары жақсы дамыған.</li>
+          <li>Жылдам жүгіреді және биікке секіре алады.</li>
+          <li>Ыстық әрі құрғақ климатқа төзімді.</li>
+          <li>Көбінесе ымыртта және түнде белсенді болады.</li>
+          <li>Жылына бірнеше рет көжектейді.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық ет жүйесінің негізгі бөлімдері</h2>
+        <ul class="clean-list">
+          <li>Жамбас бұлшық еттері</li>
+          <li>Сан бұлшық еттері</li>
+          <li>Балтыр бұлшық еттері</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Бұлшық ет жүйесінің ерекшеліктері</h2>
+        <p>Құм қоянының артқы аяқ бұлшық еттері жақсы дамыған. Олар жануардың жылдам жүгіруіне және секіруіне мүмкіндік береді. Сан мен балтыр бұлшық еттері қозғалыс кезінде негізгі күшті қамтамасыз етеді. Арқа бұлшық еттері омыртқа жотасын тұрақтандырып, дене қалпын сақтауға көмектеседі.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Қызықты дерек</h2>
+        <p>Құм қояны — Қазақстанның шөлді аймақтарында тіршілік етуге бейімделген жануар. Оның артқы аяқтары ұзын болғандықтан, құмды жерлерде жылдам қозғала алады.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. Қазақстанның тұмса табиғаты. <em>Құм қоян (толай) — Lepus tolai.</em> Электрондық дереккөз.</li>
+          <li>2. Барсакелмес мемлекеттік табиғи қорығы. <em>Заяц-толай (Lepus tolai).</em> Электрондық дереккөз.</li>
+          <li>3. Dyce K. M., Sack W. O., Wensing C. J. G. <em>Textbook of Veterinary Anatomy.</em> 5th ed. Elsevier, 2017.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Заяц-толай (<em>Lepus tolai</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Семейство</div><div class="passport-value">Зайцевые (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">3 года • Самец</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В природе в среднем 3–5 лет</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Происхождение</div><div class="passport-value">Центральная Азия, относится к естественной фауне Казахстана.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Южные и полупустынные регионы Казахстана с запада на восток, Зайсанская котловина, Мойынкум, Кызылкум и предгорья Тянь-Шаня.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Среда обитания</div><div class="passport-value">Пустыни, полупустыни, песчаные степи, кустарниковые заросли и предгорья.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Хозяйственное значение</div><div class="passport-value">Дикое животное. В некоторых регионах является объектом охоты.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание вида</h2>
+        <p>Заяц-толай — один из видов диких зайцев, обитающих в Казахстане. Длина тела составляет около 39–55 см, масса — 1,5–2,8 кг. Телосложение компактное, голова слегка вытянутая, уши длинные, задние конечности значительно длиннее и сильнее передних. Спина и бока сероватого оттенка, брюхо белое, верхняя сторона хвоста чёрная.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности</h2>
+        <ul class="clean-list">
+          <li>Приспособлен к условиям пустынь и полупустынь.</li>
+          <li>Хорошо развитые задние конечности.</li>
+          <li>Способен быстро бегать и высоко прыгать.</li>
+          <li>Устойчив к жаркому и засушливому климату.</li>
+          <li>Наиболее активен в сумерках и ночью.</li>
+          <li>Приносит потомство несколько раз в год.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные отделы мышечной системы</h2>
+        <ul class="clean-list">
+          <li>Мышцы таза</li>
+          <li>Мышцы бедра</li>
+          <li>Мышцы голени</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности мышечной системы</h2>
+        <p>У зайца-толая особенно хорошо развиты мышцы задних конечностей, что обеспечивает ему быстрый бег и мощные прыжки. Основную движущую силу при передвижении создают мышцы бедра и голени. Мышцы спины стабилизируют позвоночный столб и помогают удерживать положение тела.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Интересный факт</h2>
+        <p>Заяц-толай прекрасно адаптирован к жизни в пустынных регионах Казахстана. Благодаря длинным и сильным задним лапам он способен стремительно передвигаться по рыхлым песчаным грунтам.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. Дикая природа Казахстана. <em>Заяц-толай (песчаник) — Lepus tolai.</em> Электронный источник.</li>
+          <li>2. Барсакельмесский государственный природный заповедник. <em>Заяц-толай (Lepus tolai).</em> Электронный источник.</li>
+          <li>3. Dyce K. M., Sack W. O., Wensing C. J. G. <em>Textbook of Veterinary Anatomy.</em> 5th ed. Elsevier, 2017.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">Tolai hare (<em>Lepus tolai</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Family</div><div class="passport-value">Hares and rabbits (<em>Leporidae</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">3 years • Male</div></div>
+          <div class="passport-item"><div class="passport-label">Lifespan</div><div class="passport-value">Approximately 3–5 years in the wild</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Place of Origin</div><div class="passport-value">Central Asia, including the natural fauna of Kazakhstan.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Southern and semi-desert regions of Kazakhstan, from west to east, including the Zaysan Depression, Moiynkum Desert, Kyzylkum Desert and Tian Shan regions.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Deserts, semi-deserts, sandy steppes, shrublands and mountain foothills.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Economic Importance</div><div class="passport-value">A wild animal. In some regions, it is considered a game animal.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Species Description</h2>
+        <p>The Tolai hare is one of the wild hare species found in Kazakhstan. Its body length is approximately 39–55 cm, and its weight ranges from 1.5 to 2.8 kg. It has a relatively small body, a slightly pointed head, long ears, and hind legs that are longer and stronger than its forelegs. Its back and sides are greyish, its belly is white, and the upper part of its tail is black.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Characteristics</h2>
+        <ul class="clean-list">
+          <li>Adapted to desert and semi-desert environments.</li>
+          <li>Well-developed hind legs.</li>
+          <li>Can run quickly and jump high.</li>
+          <li>Resistant to hot and dry climates.</li>
+          <li>Most active at dusk and during the night.</li>
+          <li>Can reproduce several times a year.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Muscle Groups</h2>
+        <ul class="clean-list">
+          <li>Pelvic muscles</li>
+          <li>Thigh muscles</li>
+          <li>Lower leg muscles</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Features of the Muscular System</h2>
+        <p>The Tolai hare has well-developed hind leg muscles. They allow the animal to run quickly and jump. The thigh and lower leg muscles provide the main force during movement. The back muscles help stabilize the vertebral column and maintain body posture.</p>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Interesting Fact</h2>
+        <p>The Tolai hare is adapted to life in the desert regions of Kazakhstan. Its long hind legs allow it to move quickly across sandy terrain.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. Kazakhstan's Wildlife. <em>Tolai Hare (Lepus tolai).</em> Online source.</li>
+          <li>2. Barsakelmes State Nature Reserve. <em>Tolai Hare (Lepus tolai).</em> Online source.</li>
+          <li>3. Dyce, K. M., Sack, W. O., & Wensing, C. J. G. <em>Textbook of Veterinary Anatomy.</em> 5th ed. Elsevier, 2017.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'ҚОЯН БҰЛШЫҚ ЕТІ',
+      ru: 'МЫШЦЫ ЗАЙЦА',
+      en: 'RABBIT MUSCLE TISSUE'
+    };
+    const credits = {
+      kk: '<strong>Дайындаған:</strong> ТЖ-2401 топ<br /><strong>Жетекшісі:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна',
+      ru: '<strong>Подготовила:</strong> группа ТЖ-2401<br /><strong>Руководитель:</strong> PhD Жакиянова Мейрамгуль Сайлаубаевна',
+      en: '<strong>Prepared by:</strong> Group TZh-2401<br /><strong>Supervisor:</strong> Meiramgul Sailaubayevna Zhakiyanova, PhD'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.getElementById('credit-badge').innerHTML = credits[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
