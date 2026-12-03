@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Түйе қаңқасы — Shakarim University</title>
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #071D40;
+      --gold: #C5A059;
+      --gold-light: #F3EBD8;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B677A;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .uni-label {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .latin-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #CBD5E1;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(11, 42, 91, 0.04);
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .passport-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 20px;
+      }
+      .passport-item.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .passport-item {
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .passport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .passport-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .passport-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      ul.clean-list.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      position: absolute;
+      left: 2px;
+      top: -2px;
+    }
+
+    .fact-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card .card-title {
+      border-bottom: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ref-list a {
+      color: var(--navy);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="uni-label">SHAKARIM UNIVERSITY • SEMEY</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+      <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+    </div>
+    <h1 id="main-title">ТҮЙЕ ҚАҢҚАСЫ</h1>
+    <div class="latin-sub">Camelus bactrianus</div>
+  </header>
+
+  <main class="container">
+
+    <!-- КАЗАХСКИЙ -->
+    <div id="lang-kk" class="lang-section active">
+      <section class="card">
+        <h2 class="card-title">Экспонат паспорты</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Түрі</div><div class="passport-value">Түйе (<em>Camelus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Тұқымы</div><div class="passport-value">Қазақтың қос өркешті түйесі (<em>Bactrian camel</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Жасы / Жынысы</div><div class="passport-value">8–10 жас • Ұрғашы (інген)</div></div>
+          <div class="passport-item"><div class="passport-label">Өмір сүру ұзақтығы</div><div class="passport-value">Орта есеппен 35–40 жыл</div></div>
+          <div class="passport-item"><div class="passport-label">Шаруашылық бағыты</div><div class="passport-value">Ет, сүт және жүн өндіру</div></div>
+          <div class="passport-item"><div class="passport-label">Шыққан жері</div><div class="passport-value">Орталық Азия, Қазақстан аумағында ежелден өсіріледі</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Таралу аймағы</div><div class="passport-value">Қазақстанның батыс, оңтүстік, орталық және шығыс өңірлері.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Мекендейтін жері</div><div class="passport-value">Шөл, шөлейт, құрғақ дала және жайылымдық аймақтар.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Тұқымының сипаттамасы</h2>
+        <p>Қазақтың қос өркешті түйесі – Қазақстанның табиғи-климаттық жағдайына бейімделген үй жануары. Оның негізгі ерекшелігі – арқасында орналасқан екі өркеші. Өркештерінде май қоры жиналады. Дене бітімі ірі, мойны ұзын, аяқтары жуан әрі мықты болады. Жүні қалың болғандықтан, қысқы суыққа төзімді келеді. Қос өркешті түйе шөл және шөлейт аймақтарда тіршілік етуге жақсы бейімделген.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Ерекшеліктері</h2>
+        <ul class="clean-list">
+          <li>Су тапшылығына төзімді.</li>
+          <li>Қыстың суығы мен жаздың ыстығына бейімделген.</li>
+          <li>Екі өркешінде май қоры жиналады.</li>
+          <li>Ұзақ уақыт сусыз жүре алады.</li>
+          <li>Жүні киім және тұрмыстық бұйымдар жасауға пайдаланылады.</li>
+          <li>Сүті мен еті тағам ретінде қолданылады.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Қаңқасының негізгі бөліктері</h2>
+        <ul class="clean-list two-col">
+          <li>Бас сүйек</li>
+          <li>Мойын омыртқалары</li>
+          <li>Кеуде омыртқалары мен қабырғалар</li>
+          <li>Бел және сегізкөз омыртқалары</li>
+          <li>Жауырын және жамбас сүйектері</li>
+          <li>Алдыңғы және артқы аяқ сүйектері</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Қызықты дерек</h2>
+        <p>Түйенің табаны жалпақ әрі жұмсақ ұлпалы болып келеді. Бұл оның құмға батпай, шөлді жерлерде еркін қозғалуына мүмкіндік береді. Қос өркешті түйенің өркештерінде май қоры жиналады.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Пайдаланылған әдебиеттер</h2>
+        <ul class="ref-list">
+          <li>1. Encyclopaedia Britannica. <em>Bactrian Camel.</em> Қос өркешті түйенің дене құрылысы, тіршілік ету ортасы және ерекшеліктері туралы. <a href="https://www.britannica.com/animal/Bactrian-camel" target="_blank" rel="noopener">britannica.com/animal/Bactrian-camel</a></li>
+          <li>2. Animal Diversity Web. <em>Camelus bactrianus.</em> Қос өркешті түйенің биологиялық сипаттамасы, таралуы және тіршілік ерекшеліктері туралы. <a href="https://animaldiversity.org/accounts/Camelus_bactrianus/" target="_blank" rel="noopener">animaldiversity.org/accounts/Camelus_bactrianus</a></li>
+          <li>3. Food and Agriculture Organization of the United Nations (FAO). Түйенің шөл жағдайына бейімделуі және шаруашылықтағы маңызы туралы мәліметтер. <a href="https://www.fao.org/" target="_blank" rel="noopener">fao.org</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div id="lang-ru" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Паспорт экспоната</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Вид</div><div class="passport-value">Верблюд (<em>Camelus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Порода</div><div class="passport-value">Казахский двугорбый верблюд (<em>Camelus bactrianus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Возраст / Пол</div><div class="passport-value">8–10 лет • Самка (верблюдица)</div></div>
+          <div class="passport-item"><div class="passport-label">Продолжительность жизни</div><div class="passport-value">В среднем 35–40 лет</div></div>
+          <div class="passport-item"><div class="passport-label">Хозяйственное направление</div><div class="passport-value">Производство мяса, молока и шерсти</div></div>
+          <div class="passport-item"><div class="passport-label">Происхождение</div><div class="passport-value">Центральная Азия; разводится на территории Казахстана с древнейших времён</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Ареал распространения</div><div class="passport-value">Западные, южные, центральные и восточные регионы Казахстана.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Среда обитания</div><div class="passport-value">Пустыни, полупустыни, сухие степи и пастбищные зоны.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Описание породы</h2>
+        <p>Казахский двугорбый верблюд (бактриан) — домашнее животное, прекрасно приспособленное к природно-климатическим условиям Казахстана. Его главная отличительная особенность — два горба на спине, в которых накапливается запас жира. Обладает крупным телосложением, длинной шеей и мощными, крепкими ногами. Густая шерсть защищает животное от суровых зимних морозов. Двугорбый верблюд отлично адаптирован к жизни в пустынных и полупустынных зонах.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Особенности</h2>
+        <ul class="clean-list">
+          <li>Устойчивость к дефициту воды.</li>
+          <li>Приспособленность к зимним холодам и летней жаре.</li>
+          <li>Накапливает жировые запасы в двух горбах.</li>
+          <li>Способен длительное время обходиться без воды.</li>
+          <li>Шерсть используется для изготовления одежды и бытовых изделий.</li>
+          <li>Молоко и мясо употребляются в пищу.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Основные отделы скелета</h2>
+        <ul class="clean-list two-col">
+          <li>Череп</li>
+          <li>Шейные позвонки</li>
+          <li>Грудные позвонки и рёбра</li>
+          <li>Поясничные и крестцовые позвонки</li>
+          <li>Лопатки и тазовые кости</li>
+          <li>Кости передних и задних конечностей</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Интересный факт</h2>
+        <p>Стопы верблюда широкие и снабжены мягкими мозолистыми подушками. Это позволяет животному свободно передвигаться по пустыне, не проваливаясь в рыхлый песок. Жировые запасы в горбах служат источником энергии при нехватке корма.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Литература</h2>
+        <ul class="ref-list">
+          <li>1. Encyclopaedia Britannica. <em>Bactrian Camel.</em> Строение тела, среда обитания и особенности двугорбого верблюда. <a href="https://www.britannica.com/animal/Bactrian-camel" target="_blank" rel="noopener">britannica.com/animal/Bactrian-camel</a></li>
+          <li>2. Animal Diversity Web. <em>Camelus bactrianus.</em> Биологическое описание, распространение и образ жизни двугорбого верблюда. <a href="https://animaldiversity.org/accounts/Camelus_bactrianus/" target="_blank" rel="noopener">animaldiversity.org/accounts/Camelus_bactrianus</a></li>
+          <li>3. Food and Agriculture Organization of the United Nations (FAO). Адаптация верблюда к условиям пустыни и хозяйственное значение. <a href="https://www.fao.org/" target="_blank" rel="noopener">fao.org</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+      <section class="card">
+        <h2 class="card-title">Exhibit Passport</h2>
+        <div class="passport-grid two-col">
+          <div class="passport-item"><div class="passport-label">Species</div><div class="passport-value">Camel (<em>Camelus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Breed</div><div class="passport-value">Kazakh Bactrian camel (<em>Camelus bactrianus</em>)</div></div>
+          <div class="passport-item"><div class="passport-label">Age / Sex</div><div class="passport-value">8 years • Female</div></div>
+          <div class="passport-item"><div class="passport-label">Life Expectancy</div><div class="passport-value">On average, 35–40 years</div></div>
+          <div class="passport-item"><div class="passport-label">Economic Purpose</div><div class="passport-value">Meat, milk, and wool production</div></div>
+          <div class="passport-item"><div class="passport-label">Origin</div><div class="passport-value">Central Asia; camels have been raised in Kazakhstan since ancient times</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Distribution</div><div class="passport-value">Western, southern, central, and eastern regions of Kazakhstan.</div></div>
+          <div class="passport-item full-width"><div class="passport-label">Habitat</div><div class="passport-value">Deserts, semi-deserts, dry steppes, and pasturelands.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Breed Characteristics</h2>
+        <p>The Kazakh Bactrian camel is a domestic animal adapted to the natural and climatic conditions of Kazakhstan. Its main distinguishing feature is the presence of two humps on its back. Fat reserves are stored in these humps.</p>
+        <p>It has a large body, a long neck, and thick, strong legs. Its thick coat makes it resistant to cold winter temperatures. The Bactrian camel is well adapted to living in desert and semi-desert regions.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Distinctive Features</h2>
+        <ul class="clean-list">
+          <li>Resistant to water scarcity.</li>
+          <li>Adapted to cold winters and hot summers.</li>
+          <li>Stores fat in its two humps.</li>
+          <li>Can survive for long periods without water.</li>
+          <li>Its wool is used to make clothing and household products.</li>
+          <li>Its milk and meat are used as food.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Main Parts of the Skeleton</h2>
+        <ul class="clean-list two-col">
+          <li>Skull</li>
+          <li>Cervical vertebrae</li>
+          <li>Thoracic vertebrae and ribs</li>
+          <li>Lumbar and sacral vertebrae</li>
+          <li>Scapular and pelvic bones</li>
+          <li>Forelimb and hindlimb bones</li>
+        </ul>
+      </section>
+
+      <section class="fact-card">
+        <h2 class="card-title">Interesting Facts</h2>
+        <p>The camel’s feet are broad and contain soft pads. This allows it to move easily across desert terrain without sinking into the sand. The Bactrian camel stores fat reserves in its two humps, which serve as an energy source when food is scarce.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">References</h2>
+        <ul class="ref-list">
+          <li>1. Encyclopaedia Britannica. <em>Bactrian Camel.</em> Information on the body structure, habitat, and characteristics of the Bactrian camel. <a href="https://www.britannica.com/animal/Bactrian-camel" target="_blank" rel="noopener">britannica.com/animal/Bactrian-camel</a></li>
+          <li>2. Animal Diversity Web. <em>Camelus bactrianus.</em> Information on the biological characteristics, distribution, and lifestyle of the Bactrian camel. <a href="https://animaldiversity.org/accounts/Camelus_bactrianus/" target="_blank" rel="noopener">animaldiversity.org/accounts/Camelus_bactrianus</a></li>
+          <li>3. Food and Agriculture Organization of the United Nations (FAO). Information on the camel’s adaptation to desert conditions and its economic importance. <a href="https://www.fao.org/" target="_blank" rel="noopener">fao.org</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">Shakarim University • Veterinary Anatomy Collection</footer>
+  </main>
+
+  <script>
+    const titles = {
+      kk: 'ТҮЙЕ ҚАҢҚАСЫ',
+      ru: 'СКЕЛЕТ ВЕРБЛЮДА',
+      en: 'SKELETON OF A CAMEL'
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('main-title').textContent = titles[lang];
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
