@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Есек қаңқасы | Скелет осла | Skeleton of a Donkey — Shakarim University</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Merriweather (Classic Academic Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2A5B',
+              dark: '#071D40',
+              light: '#153E7E',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC58E',
+              dark: '#9E7B3B',
+            },
+            pagebg: '#F4F6F9',
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth fade transition when switching languages */
+    .fade-target {
+      transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    .is-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body class="bg-pagebg text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-navy selection:text-white">
+
+  <!-- Classic Academic Navy Header -->
+  <header class="bg-navy text-white border-b-2 border-gold shadow-md">
+    <div class="max-w-[760px] mx-auto px-4 pt-7 pb-6 sm:pt-9 sm:pb-7 text-center">
+      <!-- Institutional Label -->
+      <p id="uni-label" class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-gold">
+        ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ
+      </p>
+
+      <!-- Decorative Gold Divider -->
+      <div class="flex items-center justify-center gap-2.5 my-3">
+        <span class="h-px w-10 bg-gold/60"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="h-px w-10 bg-gold/60"></span>
+      </div>
+
+      <!-- Main Exhibit Title -->
+      <h1 id="exhibit-title" class="font-serif text-2xl sm:text-4xl font-bold tracking-wide text-white leading-tight">
+        ЕСЕК ҚАҢҚАСЫ
+      </h1>
+
+      <!-- Latin Species Subtitle -->
+      <p id="exhibit-subtitle" class="font-serif italic text-sm sm:text-base text-gold-light mt-1.5">
+        Equus asinus
+      </p>
+
+      <!-- Pill-Style Language Switcher -->
+      <div class="mt-6 flex justify-center">
+        <div class="inline-flex items-center bg-navy-dark/80 p-1 rounded-full border border-white/20 shadow-inner" role="group" aria-label="Language switcher">
+          <button
+            id="btn-kk"
+            type="button"
+            onclick="switchLanguage('kk')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm"
+            aria-pressed="true"
+          >
+            ҚАЗ
+          </button>
+          <button
+            id="btn-ru"
+            type="button"
+            onclick="switchLanguage('ru')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            РУС
+          </button>
+          <button
+            id="btn-en"
+            type="button"
+            onclick="switchLanguage('en')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white"
+            aria-pressed="false"
+          >
+            ENG
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="content-area" class="fade-target flex-1 max-w-[760px] w-full mx-auto px-4 py-6 sm:py-8 space-y-5 sm:space-y-6">
+
+    <!-- Section 1: Passport / Key Facts -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-passport-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Экспонат паспорты
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Species Description -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-desc-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Түрінің сипаттамасы
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <p id="desc-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </p>
+    </section>
+
+    <!-- Section 3: Main Characteristics -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-char-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Ерекшеліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ul id="char-list" class="space-y-2.5">
+        <!-- Populated dynamically by JS -->
+      </ul>
+    </section>
+
+    <!-- Section 4: Main Parts of the Skeleton -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-skeleton-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Қаңқасының негізгі бөліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <div id="skeleton-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 5: Anatomical Features -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-3.5">
+        <h2 id="sec-anatomy-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Анатомиялық ерекшеліктері
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <p id="anatomy-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </p>
+    </section>
+
+    <!-- Section 6: Interesting Fact (Highlighted with Gold Left Border) -->
+    <section class="bg-white border border-slate-200/90 border-l-4 border-l-gold rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-lg bg-navy text-gold-light flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 id="sec-fact-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+            Қызықты дерек
+          </h2>
+          <p id="fact-text" class="text-slate-700 text-[15px] sm:text-base leading-relaxed mt-2">
+            <!-- Populated dynamically by JS -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: References -->
+    <section class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 id="sec-ref-title" class="font-serif text-lg sm:text-xl font-bold text-navy">
+          Пайдаланылған әдебиеттер
+        </h2>
+        <div class="h-0.5 w-12 bg-gold mt-1.5 rounded-full"></div>
+      </div>
+      <ol id="references-list" class="space-y-2.5">
+        <!-- Populated dynamically by JS -->
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Minimal Academic Footer -->
+  <footer class="bg-navy text-white/85 border-t-2 border-gold mt-6">
+    <div class="max-w-[760px] mx-auto px-4 py-5 text-center">
+      <p id="footer-text" class="text-xs sm:text-sm font-medium tracking-wide">
+        Шәкәрім университеті • Ветеринариялық медицина музейі
+      </p>
+    </div>
+  </footer>
+
+  <!-- Trilingual Content & Switching Logic -->
+  <script>
+    const exhibitData = {
+      kk: {
+        langCode: 'kk',
+        uniLabel: 'ШӘКӘРІМ УНИВЕРСИТЕТІ • СЕМЕЙ',
+        title: 'ЕСЕК ҚАҢҚАСЫ',
+        subtitle: 'Equus asinus',
+        passportTitle: 'Экспонат паспорты',
+        passport: [
+          { label: 'Түрі', value: 'Үй есегі (Equus asinus)', wide: false },
+          { label: 'Жасы', value: '5 жас', wide: false },
+          { label: 'Жынысы', value: 'Еркек (есек)', wide: false },
+          { label: 'Өмір сүру ұзақтығы', value: 'Орта есеппен 25–30 жыл.', wide: false },
+          {
+            label: 'Тұқымы',
+            value: 'Қазақстанда өсірілетін жергілікті үй есегі (жеке ресми тұқым ретінде бекітілмеген).',
+            wide: true,
+          },
+          {
+            label: 'Шыққан жері',
+            value: 'Үй есегінің арғы тегі Африкадағы жабайы есектерден тараған. Кейін қолға үйретіліп, Орта Азияға да таралған.',
+            wide: true,
+          },
+          {
+            label: 'Таралу аймағы',
+            value: 'Қазақстанның оңтүстік және басқа ауыл шаруашылығы аймақтары. Әсіресе ауылдық жерлерде кездеседі.',
+            wide: true,
+          },
+          {
+            label: 'Мекендейтін жері',
+            value: 'Далалық, шөлейт және таулы аймақтар, ауыл шаруашылығы қожалықтары мен жайылымдар.',
+            wide: true,
+          },
+          {
+            label: 'Шаруашылық бағыты',
+            value: 'Жүк тасымалдау, ауыл шаруашылығы жұмыстары және көлік ретінде пайдалану.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Түрінің сипаттамасы',
+        descText:
+          'Үй есегі — жылқылар тұқымдасына жататын тақтұяқты жануар. Дене бітімі орташа, басы ірілеу, құлақтары ұзын, мойны қысқа әрі мықты болады. Жүні сұр, қоңыр немесе қара түсті кездеседі. Арқасында кейде күңгірт түсті жолақ байқалады. Аяқтары жіңішке, бірақ берік, тұяқтары қатты болады.',
+        charTitle: 'Ерекшеліктері',
+        characteristics: [
+          'Дене бітімі төзімді және мықты.',
+          'Ұзақ қашықтыққа жүк тасымалдай алады.',
+          'Ыстық және құрғақ климатқа бейімделген.',
+          'Суды аз мөлшерде пайдалануға бейім.',
+          'Қорегі жағынан талғампаз емес.',
+          'Тасты және таулы жерлерде жақсы қозғалады.',
+        ],
+        skeletonTitle: 'Қаңқасының негізгі бөліктері',
+        skeletonParts: [
+          'Бас сүйек',
+          'Омыртқа жотасы',
+          'Қабырғалар',
+          'Төс сүйегі',
+          'Жауырын сүйектері',
+          'Жамбас сүйектері',
+          'Алдыңғы аяқ сүйектері',
+          'Артқы аяқ сүйектері',
+        ],
+        anatomyTitle: 'Анатомиялық ерекшеліктері',
+        anatomyText:
+          'Есек тақтұяқтылар отрядына жатады. Аяқтарында негізгі салмақты көтеретін үшінші саусақ жақсы дамыған және бір тұяқ түзеді. Екінші және төртінші саусақтарының қалдықтары жіңішке сүйек түрінде сақталған. Аяқтарының құрылысы дене салмағын көтеруге және тасты, тегіс емес жерлерде қозғалуына бейімделген. Ас қорыту жүйесі өсімдік текті, талшыққа бай азықты қорытуға бейімделген.',
+        factTitle: 'Қызықты дерек',
+        factText:
+          'Есектердің құлақтары жылқыларға қарағанда ұзын болады. Бұл олардың дыбысты алыстан естуіне және ыстық климатта дене температурасын реттеуіне көмектеседі. Есектер қауіп төнген жағдайда сақтық танытып, жағдайды бағаламайынша қозғала бермейді.',
+        refTitle: 'Пайдаланылған әдебиеттер',
+        references: [
+          'Food and Agriculture Organization (FAO). Animal Genetic Resources of the USSR: Asses and Mules. Online source.',
+          'Overview of Donkey Welfare and Husbandry Practices in Asia. Animals, 2025. Scientific article.',
+          'König, H. E., & Liebich, H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+          'Residents of Zhambyl Region Suffer from a Donkey Invasion. Tengrinews, 2025. Online source.',
+        ],
+        footerText: 'Шәкәрім университеті • Ветеринариялық медицина музейі',
+      },
+
+      ru: {
+        langCode: 'ru',
+        uniLabel: 'УНИВЕРСИТЕТ ШАКАРИМА • СЕМЕЙ',
+        title: 'СКЕЛЕТ ОСЛА',
+        subtitle: 'Equus asinus',
+        passportTitle: 'Паспорт экспоната',
+        passport: [
+          { label: 'Вид', value: 'Домашний осёл (Equus asinus)', wide: false },
+          { label: 'Возраст', value: '5 лет', wide: false },
+          { label: 'Пол', value: 'Самец (осёл)', wide: false },
+          { label: 'Продолжительность жизни', value: 'В среднем 25–30 лет.', wide: false },
+          {
+            label: 'Порода',
+            value: 'Местный домашний осёл, разводимый в Казахстане (не утверждён в качестве отдельной официальной породы).',
+            wide: true,
+          },
+          {
+            label: 'Происхождение',
+            value: 'Предки домашнего осла происходят от диких ослов Африки. Позднее он был одомашнен и распространился в Средней Азии.',
+            wide: true,
+          },
+          {
+            label: 'Ареал распространения',
+            value: 'Южные и другие сельскохозяйственные регионы Казахстана. Особенно часто встречается в сельской местности.',
+            wide: true,
+          },
+          {
+            label: 'Среда обитания',
+            value: 'Степные, полупустынные и горные районы, сельскохозяйственные угодья и пастбища.',
+            wide: true,
+          },
+          {
+            label: 'Хозяйственное направление',
+            value: 'Перевозка грузов, сельскохозяйственные работы и использование в качестве вьючного/транспортного животного.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Описание вида',
+        descText:
+          'Домашний осёл — непарнокопытное животное семейства лошадиных (Equidae). Телосложение среднее, голова относительно крупная, уши длинные, шея короткая и крепкая. Шерсть бывает серого, бурого или чёрного цвета. Вдоль спины иногда заметна тёмная полоса. Ноги тонкие, но прочные, копыта твёрдые.',
+        charTitle: 'Особенности',
+        characteristics: [
+          'Выносливое и крепкое телосложение.',
+          'Способен перевозить грузы на большие расстояния.',
+          'Приспособлен к жаркому и засушливому климату.',
+          'Устойчив к ограниченному потреблению воды.',
+          'Неприхотлив в корме.',
+          'Хорошо передвигается по каменистой и горной местности.',
+        ],
+        skeletonTitle: 'Основные отделы скелета',
+        skeletonParts: [
+          'Череп',
+          'Позвоночный столб',
+          'Рёбра',
+          'Грудина',
+          'Лопатки',
+          'Тазовые кости',
+          'Кости передних конечностей',
+          'Кости задних конечностей',
+        ],
+        anatomyTitle: 'Анатомические особенности',
+        anatomyText:
+          'Осёл относится к отряду непарнокопытных (Perissodactyla). На конечностях хорошо развит третий палец, который несёт основную массу тела и образует одно копыто. Рудименты второго и четвёртого пальцев сохранились в виде тонких грифельных костей. Строение конечностей приспособлено для поддержания массы тела и передвижения по каменистой, неровной местности. Пищеварительная система адаптирована к перевариванию растительных кормов, богатых клетчаткой.',
+        factTitle: 'Интересный факт',
+        factText:
+          'Уши у ослов длиннее, чем у лошадей. Это помогает им улавливать звуки на большом расстоянии, а также регулировать температуру тела в жарком климате. При возникновении опасности ослы проявляют осторожность и не двигаются с места, пока не оценят обстановку.',
+        refTitle: 'Использованная литература',
+        references: [
+          'Food and Agriculture Organization (FAO). Animal Genetic Resources of the USSR: Asses and Mules. Online source.',
+          'Overview of Donkey Welfare and Husbandry Practices in Asia. Animals, 2025. Scientific article.',
+          'König, H. E., & Liebich, H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+          'Residents of Zhambyl Region Suffer from a Donkey Invasion. Tengrinews, 2025. Online source.',
+        ],
+        footerText: 'Университет Шакарима • Музей ветеринарной медицины',
+      },
+
+      en: {
+        langCode: 'en',
+        uniLabel: 'SHAKARIM UNIVERSITY • SEMEY',
+        title: 'SKELETON OF A DONKEY',
+        subtitle: 'Equus asinus',
+        passportTitle: 'Exhibit Passport',
+        passport: [
+          { label: 'Species', value: 'Domestic donkey (Equus asinus)', wide: false },
+          { label: 'Age', value: '5 years', wide: false },
+          { label: 'Sex', value: 'Male (jack)', wide: false },
+          { label: 'Lifespan', value: 'Approximately 25–30 years.', wide: false },
+          {
+            label: 'Breed',
+            value: 'Local domestic donkey raised in Kazakhstan (not officially recognized as a separate breed).',
+            wide: true,
+          },
+          {
+            label: 'Place of origin',
+            value: 'The domestic donkey originated from wild donkeys in Africa. It was later domesticated and spread to Central Asia.',
+            wide: true,
+          },
+          {
+            label: 'Distribution',
+            value: 'Southern and other agricultural regions of Kazakhstan. It is mainly found in rural areas.',
+            wide: true,
+          },
+          {
+            label: 'Habitat',
+            value: 'Steppes, semi-deserts, mountainous regions, farms and pastures.',
+            wide: true,
+          },
+          {
+            label: 'Economic purpose',
+            value: 'Transportation of goods, agricultural work and use as a pack animal.',
+            wide: true,
+          },
+        ],
+        descTitle: 'Species description',
+        descText:
+          'The domestic donkey is an odd-toed ungulate belonging to the horse family (Equidae). It has a medium-sized body, a relatively large head, long ears, and a short, strong neck. Its coat can be grey, brown or black. A dark stripe may sometimes be visible along its back. Its legs are slender but strong, and its hooves are hard.',
+        charTitle: 'Main characteristics',
+        characteristics: [
+          'Strong and resilient body.',
+          'Capable of carrying loads over long distances.',
+          'Adapted to hot and dry climates.',
+          'Able to tolerate limited water availability.',
+          'Not particularly selective about its food.',
+          'Moves well across rocky and mountainous terrain.',
+        ],
+        skeletonTitle: 'Main parts of the skeleton',
+        skeletonParts: [
+          'Skull',
+          'Vertebral column',
+          'Ribs',
+          'Sternum',
+          'Scapulae',
+          'Pelvic bones',
+          'Forelimb bones',
+          'Hindlimb bones',
+        ],
+        anatomyTitle: 'Anatomical features',
+        anatomyText:
+          'The donkey belongs to the order Perissodactyla (odd-toed ungulates). Its third digit is well developed and bears the main body weight, forming a single hoof. The second and fourth digits are reduced and remain as slender splint bones. The structure of its limbs is adapted to supporting body weight and moving across rocky and uneven terrain. Its digestive system is adapted to processing fibrous, plant-based food.',
+        factTitle: 'Interesting fact',
+        factText:
+          'Donkeys have longer ears than horses. Their long ears help them detect sounds from a distance and also assist in regulating body temperature in hot climates. When facing danger, donkeys tend to be cautious and assess the situation before moving.',
+        refTitle: 'References',
+        references: [
+          'Food and Agriculture Organization (FAO). Animal Genetic Resources of the USSR: Asses and Mules. Online source.',
+          'Overview of Donkey Welfare and Husbandry Practices in Asia. Animals, 2025. Scientific article.',
+          'König, H. E., & Liebich, H.-G. Veterinary Anatomy of Domestic Mammals. 7th ed. Thieme, 2020.',
+          'Residents of Zhambyl Region Suffer from a Donkey Invasion. Tengrinews, 2025. Online source.',
+        ],
+        footerText: 'Shakarim University • Veterinary Medicine Museum',
+      },
+    };
+
+    let currentLang = 'kk';
+
+    function renderExhibit(lang) {
+      const d = exhibitData[lang];
+      document.documentElement.lang = d.langCode;
+
+      // Header & Footer
+      document.getElementById('uni-label').textContent = d.uniLabel;
+      document.getElementById('exhibit-title').textContent = d.title;
+      document.getElementById('exhibit-subtitle').textContent = d.subtitle;
+      document.getElementById('footer-text').textContent = d.footerText;
+
+      // Section Headings
+      document.getElementById('sec-passport-title').textContent = d.passportTitle;
+      document.getElementById('sec-desc-title').textContent = d.descTitle;
+      document.getElementById('sec-char-title').textContent = d.charTitle;
+      document.getElementById('sec-skeleton-title').textContent = d.skeletonTitle;
+      document.getElementById('sec-anatomy-title').textContent = d.anatomyTitle;
+      document.getElementById('sec-fact-title').textContent = d.factTitle;
+      document.getElementById('sec-ref-title').textContent = d.refTitle;
+
+      // 1. Passport Grid
+      document.getElementById('passport-grid').innerHTML = d.passport
+        .map(
+          (item) => `
+          <div class="${item.wide ? 'sm:col-span-2' : ''} bg-pagebg/70 border border-slate-200/80 rounded-lg p-3.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
+            <p class="text-sm sm:text-[15px] font-semibold text-navy mt-1 leading-snug">${item.value}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      // 2. Species Description
+      document.getElementById('desc-text').textContent = d.descText;
+
+      // 3. Main Characteristics
+      document.getElementById('char-list').innerHTML = d.characteristics
+        .map(
+          (item) => `
+          <li class="flex items-start gap-3 text-slate-700 text-[15px] sm:text-base leading-relaxed">
+            <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0"></span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      // 4. Main Parts of the Skeleton
+      document.getElementById('skeleton-grid').innerHTML = d.skeletonParts
+        .map(
+          (part, idx) => `
+          <div class="flex items-center gap-3 bg-pagebg/70 border border-slate-200/80 rounded-lg px-3.5 py-2.5">
+            <span class="w-6 h-6 rounded-md bg-navy text-gold-light text-xs font-bold flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="text-sm sm:text-[15px] font-medium text-slate-800">${part}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      // 5. Anatomical Features
+      document.getElementById('anatomy-text').textContent = d.anatomyText;
+
+      // 6. Interesting Fact
+      document.getElementById('fact-text').textContent = d.factText;
+
+      // 7. References
+      document.getElementById('references-list').innerHTML = d.references
+        .map(
+          (ref, idx) => `
+          <li class="bg-pagebg/60 border border-slate-200/80 rounded-lg p-3.5 text-sm leading-relaxed flex items-start gap-2.5">
+            <span class="font-serif font-bold text-navy shrink-0">${idx + 1}.</span>
+            <span class="text-slate-700">${ref}</span>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    function updateButtons(lang) {
+      const langs = ['kk', 'ru', 'en'];
+      const activeClasses = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 bg-white text-navy shadow-sm';
+      const inactiveClasses = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 text-white/80 hover:text-white';
+
+      langs.forEach((code) => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (!btn) return;
+        const active = code === lang;
+        btn.className = active ? activeClasses : inactiveClasses;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function switchLanguage(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+      updateButtons(lang);
+
+      const content = document.getElementById('content-area');
+      content.classList.add('is-fading');
+
+      setTimeout(() => {
+        renderExhibit(lang);
+        content.classList.remove('is-fading');
+      }, 170);
+    }
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExhibit(currentLang);
+      updateButtons(currentLang);
+    });
+  </script>
+</body>
+</html>
